@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ресторан — Столик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======================= Navbar ======================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="restaurants.html">Рестораны</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2" data-nav-guest>
+          <a href="login.html" class="btn btn-outline-gold btn-sm">Вход</a>
+          <a href="register.html" class="btn btn-gold btn-sm">Регистрация</a>
+        </div>
+        <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+            <span class="avatar-sm" id="navUserAvatar"></span>
+            <span id="navUserName" class="d-none d-md-inline"></span>
+          </a>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="restoMain" class="py-4">
+    <div class="container">
+      <a href="restaurants.html" class="meta-text text-decoration-none d-inline-flex align-items-center gap-1 mb-3">
+        <i class="bi bi-arrow-left"></i> К списку ресторанов
+      </a>
+
+      <!-- Баннер с названием -->
+      <div id="restoBanner" class="resto-banner mb-4"></div>
+
+      <!-- Плитки информации -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="info-tile d-flex align-items-center gap-3">
+            <i class="bi bi-egg-fried tile-icon"></i>
+            <div><div class="tile-label">Кухня</div><div class="tile-value" id="tileCuisine">—</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="info-tile d-flex align-items-center gap-3">
+            <i class="bi bi-cash-coin tile-icon"></i>
+            <div><div class="tile-label">Средний чек</div><div class="tile-value" id="tilePrice">—</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="info-tile d-flex align-items-center gap-3">
+            <i class="bi bi-geo-alt tile-icon"></i>
+            <div class="min-w-0"><div class="tile-label">Адрес</div><div class="tile-value" id="tileAddress">—</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="info-tile d-flex align-items-center gap-3">
+            <i class="bi bi-star tile-icon"></i>
+            <div><div class="tile-label">Рейтинг</div><div class="tile-value" id="tileRating">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Описание -->
+      <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+        <h5 class="section-title">О ресторане</h5>
+        <p class="mb-0" id="tileDescription">—</p>
+      </div>
+
+      <!-- Кнопка бронирования -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 bg-white rounded-4 shadow-sm p-4 mb-4">
+        <div>
+          <div class="fw-bold fs-5">Хотите забронировать столик?</div>
+          <div class="meta-text">Выберите дату, время и свободный столик — подтверждение придёт мгновенно.</div>
+        </div>
+        <button class="btn btn-gold btn-lg" id="btnBookTable">
+          <i class="bi bi-calendar-plus me-2"></i>Забронировать столик
+        </button>
+      </div>
+
+      <!-- Вкладки: Меню / Фото / Отзывы -->
+      <ul class="nav nav-tabs nav-tabs-tb mt-2" id="restoTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabMenu" type="button" role="tab">
+            <i class="bi bi-journal-text me-1"></i>Меню
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabPhotos" type="button" role="tab">
+            <i class="bi bi-images me-1"></i>Фото
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabReviews" type="button" role="tab">
+            <i class="bi bi-chat-square-text me-1"></i>Отзывы
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content bg-white rounded-4 shadow-sm p-4 mb-5">
+        <div class="tab-pane fade show active" id="tabMenu" role="tabpanel">
+          <div id="menuList"></div>
+        </div>
+
+        <div class="tab-pane fade" id="tabPhotos" role="tabpanel">
+          <div id="photoGallery" class="row g-3"></div>
+        </div>
+
+        <div class="tab-pane fade" id="tabReviews" role="tabpanel">
+          <!-- Форма отзыва -->
+          <div id="reviewNotAuthed" class="alert alert-info py-3 d-none">
+            <i class="bi bi-info-circle me-2"></i>
+            <a href="login.html" class="fw-bold">Войдите</a>, чтобы оставить отзыв о ресторане.
+          </div>
+
+          <form id="reviewForm" class="border-bottom pb-4 mb-4 d-none">
+            <h5 class="mb-2">Оставить отзыв</h5>
+            <div class="d-flex align-items-center gap-1 mb-3">
+              <span class="me-2 meta-text small">Ваша оценка:</span>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="1" aria-label="1 звезда">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="2" aria-label="2 звезды">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="3" aria-label="3 звезды">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="4" aria-label="4 звезды">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="5" aria-label="5 звёзд">★</button>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" id="reviewComment" rows="3" placeholder="Расскажите о вашем визите…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" id="reviewSubmit">Опубликовать отзыв</button>
+          </form>
+
+          <h5 class="mb-3">Отзывы гостей</h5>
+          <div id="reviewsList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================= Footer ======================= -->
+  <footer class="footer-tb pt-5 pb-4 mt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Разделы</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="index.html">Главная</a></li>
+            <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
+            <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Пользователю</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="login.html">Вход</a></li>
+            <li class="mb-1"><a href="register.html">Регистрация</a></li>
+            <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Контакты</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center small">© 2026 «Столик». Лабораторная работа №1: HTML, CSS, Bootstrap.</div>
+    </div>
+  </footer>
+
+  <!-- ======================= Модальное окно бронирования ======================= -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 overflow-hidden">
+        <div class="modal-header border-0 p-4 pb-0">
+          <div>
+            <h5 class="modal-title" id="bookingModalLabel"><i class="bi bi-calendar-plus me-2 text-gold"></i>Бронирование столика</h5>
+            <div class="meta-text small" id="bookingRestoName"></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="bookingError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="bookDate">Дата</label>
+              <input type="date" class="form-control" id="bookDate">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="bookSlot">Время</label>
+              <select class="form-select" id="bookSlot"></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="bookGuests">Гости</label>
+              <select class="form-select" id="bookGuests">
+                <option value="1">1 гость</option>
+                <option value="2" selected>2 гостя</option>
+                <option value="3">3 гостя</option>
+                <option value="4">4 гостя</option>
+                <option value="5">5 гостей</option>
+                <option value="6">6 гостей</option>
+                <option value="7">7 гостей</option>
+                <option value="8">8 гостей</option>
+                <option value="9">9 гостей</option>
+                <option value="10">10 гостей</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-3">
+            <button class="btn btn-outline-gold" id="btnShowTables">
+              <i class="bi bi-table me-1"></i>Показать свободные столики
+            </button>
+          </div>
+
+          <div class="mt-3">
+            <div class="form-label mb-2">Выберите столик:</div>
+            <div id="tableList">
+              <div class="meta-text">Укажите дату и количество гостей, затем нажмите «Показать свободные столики».</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 p-4 pt-0">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button class="btn btn-gold" id="btnConfirmBooking" disabled>
+            <i class="bi bi-check2-circle me-1"></i>Подтвердить бронирование
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= Модальное окно успеха ======================= -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden text-center">
+        <div class="p-4 text-white" style="background:linear-gradient(135deg,#2e9e6b,#1c7a50);">
+          <div class="fs-1"><i class="bi bi-check-circle-fill"></i></div>
+          <h4 class="mb-0">Столик забронирован!</h4>
+        </div>
+        <div class="modal-body p-4">
+          <div class="d-flex justify-content-center gap-3 flex-wrap mb-3">
+            <div class="p-3 bg-light rounded-3 flex-grow-1">
+              <div class="meta-text small">Ресторан</div>
+              <div class="fw-bold" id="successResto">—</div>
+            </div>
+            <div class="p-3 bg-light rounded-3">
+              <div class="meta-text small">Дата</div>
+              <div class="fw-bold" id="successDate">—</div>
+            </div>
+            <div class="p-3 bg-light rounded-3">
+              <div class="meta-text small">Время</div>
+              <div class="fw-bold" id="successTime">—</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-center gap-3 flex-wrap mb-3">
+            <div class="p-3 bg-light rounded-3">
+              <div class="meta-text small">Гости</div>
+              <div class="fw-bold" id="successGuests">—</div>
+            </div>
+            <div class="p-3 bg-light rounded-3">
+              <div class="meta-text small">Столик</div>
+              <div class="fw-bold" id="successTable">—</div>
+            </div>
+            <div class="p-3 bg-light rounded-3">
+              <div class="meta-text small">Статус</div>
+              <div class="fw-bold text-success" id="successStatus">—</div>
+            </div>
+          </div>
+          <p class="meta-text small mb-4">Детали брони всегда доступны в <a href="profile.html" class="fw-bold">личном кабинете</a>.</p>
+          <button class="btn btn-gold w-100" data-bs-dismiss="modal">Отлично</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/restaurant.js"></script>
+</body>
+</html>

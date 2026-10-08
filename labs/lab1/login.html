@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Столик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======================= Navbar ======================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="restaurants.html">Рестораны</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2" data-nav-guest>
+          <a href="login.html" class="btn btn-outline-gold btn-sm active">Вход</a>
+          <a href="register.html" class="btn btn-gold btn-sm">Регистрация</a>
+        </div>
+        <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+            <span class="avatar-sm" id="navUserAvatar"></span>
+            <span id="navUserName" class="d-none d-md-inline"></span>
+          </a>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================= Форма входа ======================= -->
+  <main class="py-5">
+    <div class="container" style="max-width: 480px;">
+      <div class="card border-0 shadow rounded-4 overflow-hidden">
+        <div class="p-4 text-center text-white"
+             style="background:linear-gradient(135deg,#242c3b,#131720);">
+          <div class="fs-1 text-gold"><i class="bi bi-person-circle"></i></div>
+          <h2 class="mb-0">Вход в аккаунт</h2>
+          <p class="text-white-50 mb-0">Рады видеть вас снова!</p>
+        </div>
+        <div class="card-body p-4">
+          <div id="loginError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email</label>
+              <input type="email" class="form-control form-control-lg" id="loginEmail"
+                     placeholder="you@example.com" data-error-msg="Введите корректный email" required>
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="mb-4">
+              <label for="loginPassword" class="form-label">Пароль</label>
+              <div class="input-group">
+                <input type="password" class="form-control form-control-lg" id="loginPassword"
+                       placeholder="Ваш пароль" data-error-msg="Введите пароль" required>
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="loginPassword">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-lg w-100" id="loginSubmit">
+              <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+              Войти
+            </button>
+          </form>
+
+          <hr class="my-4">
+          <p class="text-center meta-text mb-0">
+            Нет аккаунта? <a href="register.html" class="fw-bold text-decoration-none">Зарегистрируйтесь</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================= Footer ======================= -->
+  <footer class="footer-tb pt-5 pb-4 mt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Разделы</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="index.html">Главная</a></li>
+            <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
+            <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Пользователю</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="login.html">Вход</a></li>
+            <li class="mb-1"><a href="register.html">Регистрация</a></li>
+            <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Контакты</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center small">© 2026 «Столик». Лабораторная работа №1: HTML, CSS, Bootstrap.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

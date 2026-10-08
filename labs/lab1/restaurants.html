@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск ресторанов — Столик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======================= Navbar ======================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="restaurants.html">Рестораны</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2" data-nav-guest>
+          <a href="login.html" class="btn btn-outline-gold btn-sm">Вход</a>
+          <a href="register.html" class="btn btn-gold btn-sm">Регистрация</a>
+        </div>
+        <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+            <span class="avatar-sm" id="navUserAvatar"></span>
+            <span id="navUserName" class="d-none d-md-inline"></span>
+          </a>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================= Шапка страницы ======================= -->
+  <header class="py-4 text-white" style="background:linear-gradient(135deg,#242c3b,#131720);">
+    <div class="container">
+      <h1 class="mb-1">Поиск ресторанов</h1>
+      <p class="text-white-50 mb-0">Фильтруйте по кухне, городу и среднему чеку — бронируйте лучшие места</p>
+    </div>
+  </header>
+
+  <!-- ======================= Фильтры + результаты ======================= -->
+  <main class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Боковая панель фильтров -->
+        <aside class="col-lg-3">
+          <div class="card filter-card p-3 sticky-lg-top" style="top:96px;">
+            <h5 class="mb-3"><i class="bi bi-funnel me-2 text-gold"></i>Фильтры</h5>
+
+            <div class="mb-3">
+              <label class="form-label" for="filterName">Название</label>
+              <input type="text" class="form-control" id="filterName" placeholder="Например, Pasta…">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="filterCuisine">Кухня</label>
+              <select class="form-select" id="filterCuisine"></select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="filterCity">Расположение</label>
+              <select class="form-select" id="filterCity"></select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Цена (средний чек)</label>
+              <div class="input-group input-group-sm mb-2">
+                <span class="input-group-text">от</span>
+                <input type="number" class="form-control" id="filterMinPrice" min="0" step="100" placeholder="0">
+                <span class="input-group-text">₽</span>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text">до</span>
+                <input type="number" class="form-control" id="filterMaxPrice" min="0" step="100" placeholder="10000">
+                <span class="input-group-text">₽</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="filterSort">Сортировка</label>
+              <select class="form-select" id="filterSort"></select>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button class="btn btn-gold" id="btnApply"><i class="bi bi-search me-1"></i>Применить</button>
+              <button class="btn btn-outline-secondary" id="btnReset">Сбросить</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Результаты -->
+        <section class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div id="resultCount" class="meta-text fw-semibold"></div>
+            <small class="meta-text d-none d-md-inline"><i class="bi bi-info-circle me-1"></i>Нажмите на карточку, чтобы открыть ресторан</small>
+          </div>
+
+          <div id="restaurantGrid" class="row g-4 row-cols-1 row-cols-md-2 row-cols-xl-3"></div>
+
+          <nav class="mt-4" aria-label="Пагинация">
+            <ul id="pagination" class="pagination justify-content-center"></ul>
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================= Footer ======================= -->
+  <footer class="footer-tb pt-5 pb-4 mt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Разделы</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="index.html">Главная</a></li>
+            <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
+            <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Пользователю</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="login.html">Вход</a></li>
+            <li class="mb-1"><a href="register.html">Регистрация</a></li>
+            <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Контакты</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center small">© 2026 «Столик». Лабораторная работа №1: HTML, CSS, Bootstrap.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/restaurants.js"></script>
+</body>
+</html>

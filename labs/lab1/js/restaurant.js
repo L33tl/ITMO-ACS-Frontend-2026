@@ -1,0 +1,429 @@
+
+(function () {
+  const App = window.App;
+  const CFG = window.APP_CONFIG;
+
+  let restaurant = null;
+  let selectedTable = null;
+  let selectedRating = 0;
+
+  const demoMenu = () => (restaurant ? CFG.DEMO.menus[restaurant.id] || [] : []);
+
+    async function loadRestaurant(id) {
+    const main = document.getElementById("restoMain");
+    try {
+      restaurant = await App.api.get("/catalog/restaurants/" + id);
+      document.title = restaurant.name + " — Столик";
+      renderHeader();
+      renderInfoTiles();
+      renderMenu();
+      renderPhotos();
+      initBookingModal();
+      loadReviews();
+    } catch (err) {
+      App.renderError(main, err.message || "Ресторан не найден");
+    }
+  }
+
+    function renderHeader() {
+    const r = restaurant;
+    const statusClass = App.statusBadgeClass(r.status);
+    document.getElementById("restoBanner").innerHTML =
+      '<img src="' + App.restaurantPhoto(r) + '" alt="' + App.escapeHtml(r.name) + '">' +
+      '<div class="banner-overlay">' +
+      "<div class=\"w-100\">" +
+      '<div class="badge-list mb-2">' +
+      '<span class="status-badge ' + statusClass + ' position-static">' + App.statusLabel(r.status) + "</span>" +
+      '<span class="cuisine-chip">' + App.cuisineName(r.cuisine_id) + "</span>" +
+      "</div>" +
+      '<h1 class="mb-1">' + App.escapeHtml(r.name) + "</h1>" +
+      '<div class="d-flex flex-wrap align-items-center gap-3">' +
+      "<div>" + App.stars(r.avg_rating) +
+      ' <span class="text-white-50">' + (Number(r.avg_rating) || 0).toFixed(1) +
+      " · " + (r.reviews_count || 0) + " отзывов</span></div>" +
+      '<span class="text-white-50"><i class="bi bi-geo-alt me-1"></i>' +
+      App.cityLabel(r.city) + ", " + App.escapeHtml(r.address || "") + "</span>" +
+      "</div></div></div>";
+
+    const btn = document.getElementById("btnBookTable");
+    if (r.status !== "open") {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="bi bi-x-circle me-2"></i>Бронирование недоступно';
+    }
+  }
+
+    function renderInfoTiles() {
+    const r = restaurant;
+    document.getElementById("tileCuisine").textContent = App.cuisineName(r.cuisine_id);
+    document.getElementById("tilePrice").textContent = App.formatPrice(r.avg_price_per_person);
+    document.getElementById("tileAddress").textContent = r.address || "—";
+    document.getElementById("tileRating").innerHTML =
+      App.stars(r.avg_rating) + ' <span class="ms-1">' + (Number(r.avg_rating) || 0).toFixed(1) + "</span>";
+    document.getElementById("tileDescription").textContent = r.description || "Описание уточняется";
+  }
+
+    function renderMenu() {
+    const wrap = document.getElementById("menuList");
+    const items = demoMenu();
+
+    if (!items.length) {
+      wrap.innerHTML =
+        '<div class="empty-state"><p class="mb-0">Меню скоро появится.</p></div>';
+      return;
+    }
+
+    const groups = {};
+    items.forEach((m) => {
+      const cat = m.category || "Основное меню";
+      (groups[cat] = groups[cat] || []).push(m);
+    });
+
+    // Выводим категории последовательно в двух колонках
+    const cats = Object.keys(groups);
+    const mid = Math.ceil(cats.length / 2);
+
+    wrap.innerHTML =
+      '<div class="row g-4">' +
+      '<div class="col-lg-6">' + renderCategoryCol(groups, cats.slice(0, mid)) + "</div>" +
+      '<div class="col-lg-6">' + renderCategoryCol(groups, cats.slice(mid)) + "</div>" +
+      "</div>";
+  }
+
+  function renderCategoryCol(groups, cats) {
+    return cats
+      .map((cat) => {
+        const rows = groups[cat]
+          .map(
+            (m) =>
+              '<div class="menu-item">' +
+              '<div><div class="menu-name">' + App.escapeHtml(m.name) + "</div>" +
+              '<div class="menu-category">' + App.escapeHtml(m.category || "") + "</div></div>" +
+              '<div class="menu-price">' + App.formatPrice(m.price) + "</div>" +
+              "</div>"
+          )
+          .join("");
+        return (
+          '<h5 class="font-display mb-0 mt-1">' + App.escapeHtml(cat) + "</h5>" +
+          "<div>" + rows + "</div>"
+        );
+      })
+      .join("");
+  }
+
+    function renderPhotos() {
+    const r = restaurant;
+    const gallery = document.getElementById("photoGallery");
+    const variants = [r, { ...r, id: r.id * 10 + 1 }, { ...r, id: r.id * 10 + 2 }, { ...r, id: r.id * 10 + 3 }];
+    gallery.innerHTML = variants
+      .map(
+        (v, i) =>
+          '<div class="col-6 col-md-3">' +
+          '<div class="card border-0 overflow-hidden shadow-sm rounded-4 h-100">' +
+          '<img src="' + App.restaurantPhoto(v) + '" alt="Фото ресторана ' + App.escapeHtml(r.name) + ' ' + (i + 1) +
+          '" class="w-100" style="aspect-ratio:1/1;object-fit:cover;" loading="lazy">' +
+          "</div></div>"
+      )
+      .join("");
+  }
+
+    async function loadReviews() {
+    const wrap = document.getElementById("reviewsList");
+    App.renderLoading(wrap, "Загружаем отзывы…");
+    try {
+      const reviews = await App.api.get("/restaurants/" + restaurant.id + "/reviews");
+      renderReviews(Array.isArray(reviews) ? reviews : []);
+    } catch (err) {
+      App.renderError(wrap, err.message || "Не удалось загрузить отзывы");
+    }
+  }
+
+  function reviewAuthor(rev) {
+    return rev.user_full_name ? rev.user_full_name : "Гость";
+  }
+
+  function renderReviews(reviews) {
+    const wrap = document.getElementById("reviewsList");
+
+    if (!reviews.length) {
+      wrap.innerHTML =
+        '<div class="empty-state"><div class="empty-icon"><i class="bi bi-chat-square-text"></i></div>' +
+        '<h5 class="mt-3">Отзывов пока нет</h5><p class="mb-0">Станьте первым гостем, который оставит отзыв!</p></div>';
+      return;
+    }
+
+    wrap.innerHTML =
+      '<div class="row g-3">' +
+      reviews
+        .map(
+          (rev) =>
+            '<div class="col-12">' +
+            '<div class="review-card d-flex gap-3">' +
+            '<div class="review-avatar flex-shrink-0">' +
+            App.escapeHtml(App.initials(reviewAuthor(rev))) +
+            "</div>" +
+            '<div class="min-w-0">' +
+            '<div class="d-flex flex-wrap align-items-center gap-2">' +
+            '<strong>' + App.escapeHtml(reviewAuthor(rev)) + "</strong>" +
+            App.stars(rev.rating) +
+            '<span class="meta-text small">' + App.formatDateTime(rev.created_at) + "</span>" +
+            "</div>" +
+            (rev.comment ? "<p class=\"mb-0 mt-2\">" + App.escapeHtml(rev.comment) + "</p>" : "") +
+            "</div></div></div>"
+        )
+        .join("") +
+      "</div>";
+  }
+
+  function initReviewForm() {
+    const form = document.getElementById("reviewForm");
+    const notAuthed = document.getElementById("reviewNotAuthed");
+    if (!form || !notAuthed) return;
+
+    if (!App.session.isAuthed()) {
+      notAuthed.classList.remove("d-none");
+      form.classList.add("d-none");
+      const link = notAuthed.querySelector("a");
+      if (link) link.href = "login.html?next=" + encodeURIComponent(window.location.pathname + window.location.search);
+      return;
+    }
+    notAuthed.classList.add("d-none");
+    form.classList.remove("d-none");
+
+    const stars = form.querySelectorAll("[data-star]");
+    stars.forEach((star) => {
+      star.addEventListener("mouseenter", () => highlightStars(parseInt(star.dataset.star, 10)));
+      star.addEventListener("click", () => {
+        selectedRating = parseInt(star.dataset.star, 10);
+        highlightStars(selectedRating);
+      });
+    });
+    form.addEventListener("mouseleave", () => highlightStars(selectedRating));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("reviewSubmit");
+      const comment = document.getElementById("reviewComment").value.trim();
+
+      if (!selectedRating) {
+        App.showToast("Выберите оценку от 1 до 5 звёзд", "warning");
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const review = await App.api.post("/reviews", {
+          restaurant_id: restaurant.id,
+          booking_id: 0,
+          rating: selectedRating,
+          comment: comment || null,
+        });
+        selectedRating = 0;
+        highlightStars(0);
+        document.getElementById("reviewComment").value = "";
+        App.showToast("Спасибо! Ваш отзыв опубликован", "success");
+        loadReviews();
+        if (restaurant) {
+          restaurant.reviews_count = (restaurant.reviews_count || 0) + 1;
+        }
+      } catch (err) {
+        App.showToast(err.message || "Не удалось отправить отзыв", "danger");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  function highlightStars(n) {
+    document.querySelectorAll("[data-star]").forEach((star) => {
+      star.classList.toggle("text-warning", parseInt(star.dataset.star, 10) <= n);
+      star.classList.toggle("text-secondary", parseInt(star.dataset.star, 10) > n);
+    });
+  }
+
+    let bookingModalInstance = null;
+
+  function initBookingModal() {
+    const btn = document.getElementById("btnBookTable");
+    const dateInput = document.getElementById("bookDate");
+    const guestsInput = document.getElementById("bookGuests");
+    const slotInput = document.getElementById("bookSlot");
+    const tableList = document.getElementById("tableList");
+    const btnShow = document.getElementById("btnShowTables");
+    const btnConfirm = document.getElementById("btnConfirmBooking");
+    const bookingError = document.getElementById("bookingError");
+
+    if (!btn) return;
+
+    const nameEl = document.getElementById("bookingRestoName");
+    if (nameEl) nameEl.textContent = restaurant.name;
+
+    // Только для открытых ресторанов
+    if (restaurant.status !== "open") return;
+
+    const modalEl = document.getElementById("bookingModal");
+    if (modalEl) bookingModalInstance = new bootstrap.Modal(modalEl);
+
+    btn.addEventListener("click", () => {
+      if (!App.session.isAuthed()) {
+        window.location.href =
+          "login.html?next=" + encodeURIComponent(window.location.pathname + window.location.search);
+        return;
+      }
+      // Сброс формы
+      dateInput.value = App.todayISO();
+      guestsInput.value = "2";
+      slotInput.value = CFG.TIME_SLOTS[2].label;
+      tableList.innerHTML =
+        '<div class="meta-text">Выберите дату и количество гостей, затем нажмите «Показать столики».</div>';
+      selectedTable = null;
+      bookingError.classList.add("d-none");
+      btnConfirm.disabled = true;
+      if (bookingModalInstance) bookingModalInstance.show();
+    });
+
+    btnShow.addEventListener("click", loadTables);
+
+    dateInput.addEventListener("change", () => {
+      selectedTable = null;
+      btnConfirm.disabled = true;
+    });
+    guestsInput.addEventListener("change", () => {
+      selectedTable = null;
+      btnConfirm.disabled = true;
+    });
+
+    btnConfirm.addEventListener("click", confirmBooking);
+  }
+
+  async function loadTables() {
+    const dateInput = document.getElementById("bookDate");
+    const guestsInput = document.getElementById("bookGuests");
+    const tableList = document.getElementById("tableList");
+    const bookingError = document.getElementById("bookingError");
+
+    const date = dateInput.value;
+    const guests = parseInt(guestsInput.value, 10);
+
+    if (!date) {
+      App.showToast("Выберите дату бронирования", "warning");
+      return;
+    }
+    if (!guests || guests < 1) {
+      App.showToast("Укажите количество гостей", "warning");
+      return;
+    }
+
+    tableList.innerHTML =
+      '<div class="py-3 text-center"><div class="spinner-border spinner-border-sm text-warning" role="status"></div></div>';
+    bookingError.classList.add("d-none");
+    selectedTable = null;
+    document.getElementById("btnConfirmBooking").disabled = true;
+
+    try {
+      const tables = await App.api.get(
+        "/catalog/restaurants/" + restaurant.id + "/tables?capacity=" + guests + "&date=" + date
+      );
+
+      if (!tables.length) {
+        tableList.innerHTML =
+          '<div class="alert alert-warning py-2 mb-0 small">' +
+          "На выбранную дату свободных столиков на " + guests + " гостей нет.</div>";
+        return;
+      }
+
+      tableList.innerHTML =
+        '<div class="row g-2">' +
+        tables
+          .map(
+            (t) =>
+              '<div class="col-6">' +
+              '<div class="table-option" data-table-id="' + t.id + '" data-capacity="' + t.capacity + '" ' +
+              'data-label="' + App.escapeHtml(t.label || "Столик") + '">' +
+              '<div class="d-flex align-items-center gap-2">' +
+              '<span class="table-capacity"><i class="bi bi-people-fill"></i> ' + t.capacity + "</span>" +
+              "</div>" +
+              '<div class="small mt-1">' + App.escapeHtml(t.label || "Столик") + "</div>" +
+              "</div></div>"
+          )
+          .join("") +
+        "</div>";
+
+      tableList.querySelectorAll(".table-option").forEach((el) => {
+        el.addEventListener("click", () => {
+          tableList.querySelectorAll(".table-option").forEach((x) => x.classList.remove("selected"));
+          el.classList.add("selected");
+          selectedTable = {
+            id: parseInt(el.dataset.tableId, 10),
+            capacity: parseInt(el.dataset.capacity, 10),
+            label: el.dataset.label,
+          };
+          document.getElementById("btnConfirmBooking").disabled = false;
+        });
+      });
+    } catch (err) {
+      bookingError.textContent = err.message || "Не удалось получить список столиков";
+      bookingError.classList.remove("d-none");
+    }
+  }
+
+  async function confirmBooking() {
+    if (!selectedTable) return;
+
+    const bookingError = document.getElementById("bookingError");
+    const btnConfirm = document.getElementById("btnConfirmBooking");
+    const slot = CFG.TIME_SLOTS.find((s) => s.label === document.getElementById("bookSlot").value);
+
+    const payload = {
+      restaurant_id: restaurant.id,
+      table_id: selectedTable.id,
+      booking_date: document.getElementById("bookDate").value,
+      start_time: slot ? slot.start : "18:00",
+      end_time: slot ? slot.end : "20:00",
+      guests_count: parseInt(document.getElementById("bookGuests").value, 10),
+      status: "confirmed",
+    };
+
+    btnConfirm.disabled = true;
+    try {
+      const booking = await App.api.post("/bookings", payload);
+      bookingError.classList.add("d-none");
+
+      // Закрыть модалку бронирования, показать подтверждение
+      if (bookingModalInstance) bookingModalInstance.hide();
+
+      document.getElementById("successResto").textContent = restaurant.name;
+      document.getElementById("successDate").textContent = App.formatDate(payload.booking_date);
+      document.getElementById("successTime").textContent = payload.start_time + " – " + payload.end_time;
+      document.getElementById("successGuests").textContent = payload.guests_count + " гост.";
+      document.getElementById("successTable").textContent = selectedTable.label + " (" + selectedTable.capacity + " мест)";
+      document.getElementById("successStatus").textContent = booking.status || "confirmed";
+
+      new bootstrap.Modal(document.getElementById("successModal")).show();
+
+      // Обновить доступные столики
+      setTimeout(loadTables, 300);
+    } catch (err) {
+      bookingError.textContent = err.message || "Не удалось забронировать столик";
+      bookingError.classList.remove("d-none");
+      btnConfirm.disabled = false;
+    }
+  }
+
+    document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"), 10);
+
+    const main = document.getElementById("restoMain");
+    if (!id || Number.isNaN(id)) {
+      App.renderError(main, "Ресторан не указан. Вернитесь к поиску.");
+      return;
+    }
+
+    // Минимальная дата = сегодня
+    const dateInput = document.getElementById("bookDate");
+    if (dateInput) dateInput.min = App.todayISO();
+
+    loadRestaurant(id);
+    initReviewForm();
+  });
+})();

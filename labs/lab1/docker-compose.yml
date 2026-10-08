@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build: .
+    image: stolik-frontend:latest
+    container_name: stolik-frontend
+    ports:
+      - "127.0.0.1:80:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

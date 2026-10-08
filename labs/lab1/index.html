@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Столик — бронирование столиков в ресторанах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="restaurants.html">Рестораны</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2" data-nav-guest>
+          <a href="login.html" class="btn btn-outline-gold btn-sm">Вход</a>
+          <a href="register.html" class="btn btn-gold btn-sm">Регистрация</a>
+        </div>
+        <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+            <span class="avatar-sm" id="navUserAvatar"></span>
+            <span id="navUserName" class="d-none d-md-inline"></span>
+          </a>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <header class="hero">
+    <div class="container position-relative">
+      <div class="row">
+        <div class="col-lg-8">
+          <h1>Найдите идеальный <span class="text-gold">ресторан</span> и забронируйте столик за минуту</h1>
+          <p class="lead mt-3">
+            Поиск по кухне, городу и среднему чеку, честные отзывы гостей
+            и мгновенное подтверждение брони.
+          </p>
+
+          <form id="heroSearch" class="search-panel row g-2 mt-4" novalidate>
+            <div class="col-12 col-md-5">
+              <input type="text" id="heroName" class="form-control form-control-lg" placeholder="Название ресторана">
+            </div>
+            <div class="col-12 col-md-4">
+              <select id="heroCity" class="form-select form-select-lg">
+                <option value="">Любой город</option>
+                <option value="Moscow">Москва</option>
+                <option value="Saint Petersburg">Санкт-Петербург</option>
+                <option value="Kazan">Казань</option>
+                <option value="Sochi">Сочи</option>
+                <option value="Novosibirsk">Новосибирск</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-3">
+              <button type="submit" class="btn btn-gold btn-lg w-100">
+                <i class="bi bi-search me-1"></i> Найти
+              </button>
+            </div>
+          </form>
+
+          <div class="d-flex flex-wrap gap-4 mt-5">
+            <div><div class="stat-number" id="statRestaurants">—</div><div class="stat-label">ресторанов</div></div>
+            <div><div class="stat-number">5</div><div class="stat-label">городов</div></div>
+            <div><div class="stat-number">6</div><div class="stat-label">кухонь мира</div></div>
+            <div><div class="stat-number">24/7</div><div class="stat-label">бронирование</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+          <h2 class="section-title mb-0">Популярные рестораны</h2>
+          <p class="meta-text mb-0">Места, которые любят наши гости</p>
+        </div>
+        <a href="restaurants.html" class="fw-bold text-decoration-none">
+          Все рестораны <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+      <div id="featuredGrid" class="row g-4 row-cols-1 row-cols-md-2 row-cols-xl-3"></div>
+    </div>
+  </section>
+
+  
+  <section class="py-5 bg-white border-top border-bottom border-warning-subtle">
+    <div class="container">
+      <h2 class="section-title text-center">Как это работает</h2>
+      <p class="text-center meta-text mb-5">Три простых шага до вашего столика</p>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="text-center p-4">
+            <div class="display-4 text-gold"><i class="bi bi-search-heart"></i></div>
+            <h5 class="mt-3">1. Найдите ресторан</h5>
+            <p class="meta-text mb-0">Отфильтруйте по кухне, городу и среднему чеку — мы покажем только подходящие места.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="text-center p-4">
+            <div class="display-4 text-gold"><i class="bi bi-calendar-check"></i></div>
+            <h5 class="mt-3">2. Выберите столик</h5>
+            <p class="meta-text mb-0">Укажите дату, время и число гостей. Выберете свободный столик из доступных.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="text-center p-4">
+            <div class="display-4 text-gold"><i class="bi bi-cup-hot"></i></div>
+            <h5 class="mt-3">3. Приходите и отдыхайте</h5>
+            <p class="meta-text mb-0">Бронь подтверждена — столик ждёт вас. После визита оставьте отзыв о ресторане.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">Популярные кухни</h2>
+      <p class="text-center meta-text mb-4">Выберите любимую кухню и отправляйтесь на поиски</p>
+      <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-6">
+        <div class="col"><a href="restaurants.html?cuisine_id=1" class="card h-100 text-center border-0 shadow-sm rounded-4 py-4 text-decoration-none">
+          <div class="fs-1">🍕</div><div class="fw-bold mt-2">Итальянская</div></a></div>
+        <div class="col"><a href="restaurants.html?cuisine_id=2" class="card h-100 text-center border-0 shadow-sm rounded-4 py-4 text-decoration-none">
+          <div class="fs-1">🍣</div><div class="fw-bold mt-2">Японская</div></a></div>
+        <div class="col"><a href="restaurants.html?cuisine_id=3" class="card h-100 text-center border-0 shadow-sm rounded-4 py-4 text-decoration-none">
+          <div class="fs-1">🥟</div><div class="fw-bold mt-2">Грузинская</div></a></div>
+        <div class="col"><a href="restaurants.html?cuisine_id=4" class="card h-100 text-center border-0 shadow-sm rounded-4 py-4 text-decoration-none">
+          <div class="fs-1">🌮</div><div class="fw-bold mt-2">Мексиканская</div></a></div>
+        <div class="col"><a href="restaurants.html?cuisine_id=5" class="card h-100 text-center border-0 shadow-sm rounded-4 py-4 text-decoration-none">
+          <div class="fs-1">🥂</div><div class="fw-bold mt-2">Французская</div></a></div>
+        <div class="col"><a href="restaurants.html?cuisine_id=6" class="card h-100 text-center border-0 shadow-sm rounded-4 py-4 text-decoration-none">
+          <div class="fs-1">🍛</div><div class="fw-bold mt-2">Индийская</div></a></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="py-5">
+    <div class="container">
+      <div class="rounded-4 p-5 text-center text-white position-relative overflow-hidden"
+           style="background:linear-gradient(135deg,#242c3b,#131720);">
+        <div class="fs-1 text-gold"><i class="bi bi-egg-fried"></i></div>
+        <h2 class="mt-2">Готовы к ужину?</h2>
+        <p class="mb-4">Зарегистрируйтесь, чтобы бронировать столики и следить за историей своих визитов.</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <a href="register.html" class="btn btn-gold btn-lg px-4">Создать аккаунт</a>
+          <a href="restaurants.html" class="btn btn-outline-light-soft btn-lg px-4">Выбрать ресторан</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="footer-tb pt-5 pb-4 mt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Разделы</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="index.html">Главная</a></li>
+            <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
+            <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Пользователю</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="login.html">Вход</a></li>
+            <li class="mb-1"><a href="register.html">Регистрация</a></li>
+            <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Контакты</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center small">© 2026 «Столик». Лабораторная работа №1: HTML, CSS, Bootstrap.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (function () {
+      var App = window.App;
+
+      // Быстрый поиск с главной
+      document.getElementById("heroSearch").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var params = new URLSearchParams();
+        var name = document.getElementById("heroName").value.trim();
+        var city = document.getElementById("heroCity").value;
+        if (name) params.set("name", name);
+        if (city) params.set("city", city);
+        window.location.href = "restaurants.html" + (params.toString() ? "?" + params.toString() : "");
+      });
+
+      // Популярные рестораны + счётчик
+      App.api.get("/catalog/restaurants?limit=3&sort_by=rating_desc").then(function (data) {
+        var stat = document.getElementById("statRestaurants");
+        if (stat && data.total) stat.textContent = data.total;
+
+        var grid = document.getElementById("featuredGrid");
+        if (!grid || !data.items || !data.items.length) return;
+
+        grid.innerHTML = data.items.map(function (r) {
+          return '<div class="col">' +
+            '<article class="card card-restaurant">' +
+            '<a href="restaurant.html?id=' + r.id + '" class="card-img-wrap">' +
+            '<img src="' + App.restaurantPhoto(r) + '" alt="' + App.escapeHtml(r.name) + '" loading="lazy">' +
+            '<span class="rating-badge"><i class="bi bi-star-fill me-1"></i>' + (Number(r.avg_rating) || 0).toFixed(1) + '</span>' +
+            '</a>' +
+            '<div class="card-body d-flex flex-column">' +
+            '<h5 class="card-title mb-1"><a href="restaurant.html?id=' + r.id + '" class="text-decoration-none">' + App.escapeHtml(r.name) + '</a></h5>' +
+            '<div class="mb-2"><span class="cuisine-chip">' + App.cuisineName(r.cuisine_id) + '</span></div>' +
+            '<p class="card-text meta-text flex-grow-1">' + App.escapeHtml((r.description || '').slice(0, 100)) + '</p>' +
+            '<div class="d-flex justify-content-between align-items-center border-top pt-3">' +
+            '<div><div class="price-text">' + App.formatPrice(r.avg_price_per_person) + '</div>' +
+            '<small class="meta-text">средний чек</small></div>' +
+            '<div class="text-end">' +
+            '<div class="mb-1">' + App.stars(r.avg_rating) + '</div>' +
+            '<small class="meta-text">' + (r.reviews_count || 0) + ' отзывов</small>' +
+            '</div></div></div></article></div>';
+        }).join('');
+      }).catch(function () {
+        var stat = document.getElementById("statRestaurants");
+        if (stat) stat.textContent = "6";
+      });
+    })();
+  </script>
+</body>
+</html>
