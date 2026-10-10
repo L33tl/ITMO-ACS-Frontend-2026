@@ -16,7 +16,7 @@
       document.title = restaurant.name + " — Столик";
       renderHeader();
       renderInfoTiles();
-      renderMenu();
+      loadMenu();
       renderPhotos();
       initBookingModal();
       loadReviews();
@@ -62,9 +62,23 @@
     document.getElementById("tileDescription").textContent = r.description || "Описание уточняется";
   }
 
-    function renderMenu() {
+    async function loadMenu() {
     const wrap = document.getElementById("menuList");
-    const items = demoMenu();
+    App.renderLoading(wrap, "Загружаем меню…");
+
+    let items = null;
+    try {
+      items = await App.api.get("/catalog/restaurants/" + restaurant.id + "/menu");
+    } catch (err) {
+      items = demoMenu();
+    }
+    if (!Array.isArray(items) || !items.length) items = demoMenu();
+
+    renderMenuItems(items);
+  }
+
+    function renderMenuItems(items) {
+    const wrap = document.getElementById("menuList");
 
     if (!items.length) {
       wrap.innerHTML =
@@ -138,7 +152,7 @@
   }
 
   function reviewAuthor(rev) {
-    return rev.user_full_name ? rev.user_full_name : "Гость";
+    return rev.user_full_name || (rev.user_id ? "Гость #" + rev.user_id : "Гость");
   }
 
   function renderReviews(reviews) {
@@ -210,21 +224,29 @@
       }
 
       btn.disabled = true;
+      const rating = selectedRating;
       try {
-        const review = await App.api.post("/reviews", {
+        await App.api.post("/reviews", {
           restaurant_id: restaurant.id,
           booking_id: 0,
-          rating: selectedRating,
+          rating: rating,
           comment: comment || null,
         });
         selectedRating = 0;
         highlightStars(0);
         document.getElementById("reviewComment").value = "";
+
+        if (restaurant) {
+          const prevCount = restaurant.reviews_count || 0;
+          const prevAvg = Number(restaurant.avg_rating) || 0;
+          restaurant.reviews_count = prevCount + 1;
+          restaurant.avg_rating = (prevAvg * prevCount + rating) / (prevCount + 1);
+          renderHeader();
+          renderInfoTiles();
+        }
+
         App.showToast("Спасибо! Ваш отзыв опубликован", "success");
         loadReviews();
-        if (restaurant) {
-          restaurant.reviews_count = (restaurant.reviews_count || 0) + 1;
-        }
       } catch (err) {
         App.showToast(err.message || "Не удалось отправить отзыв", "danger");
       } finally {
@@ -256,6 +278,12 @@
 
     const nameEl = document.getElementById("bookingRestoName");
     if (nameEl) nameEl.textContent = restaurant.name;
+
+    // Заполняем селект временных слотов
+    slotInput.innerHTML = CFG.TIME_SLOTS.map(
+      (s) =>
+        '<option value="' + App.escapeHtml(s.label) + '">' + App.escapeHtml(s.label) + "</option>"
+    ).join("");
 
     // Только для открытых ресторанов
     if (restaurant.status !== "open") return;
@@ -300,8 +328,11 @@
     const guestsInput = document.getElementById("bookGuests");
     const tableList = document.getElementById("tableList");
     const bookingError = document.getElementById("bookingError");
+    const slot = CFG.TIME_SLOTS.find((s) => s.label === document.getElementById("bookSlot").value);
 
     const date = dateInput.value;
+    const startTime = slot ? slot.start : "06:00"
+    const endTime = slot ? slot.end : "23:59"
     const guests = parseInt(guestsInput.value, 10);
 
     if (!date) {
@@ -321,7 +352,7 @@
 
     try {
       const tables = await App.api.get(
-        "/catalog/restaurants/" + restaurant.id + "/tables?capacity=" + guests + "&date=" + date
+        "/catalog/restaurants/" + restaurant.id + "/tables?capacity=" + guests + "&date=" + date + "&startTime=" + startTime + "&endTime=" + endTime
       );
 
       if (!tables.length) {

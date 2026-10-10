@@ -97,8 +97,19 @@
           throw err;
         }
 
-        const ct = res.headers.get("content-type") || "";
-        return ct.includes("application/json") ? res.json() : res.text();
+        const raw = await res.text();
+        const body = raw.trim();
+        if (
+          (body.startsWith("{") && body.endsWith("}")) ||
+          (body.startsWith("[") && body.endsWith("]"))
+        ) {
+          try {
+            return JSON.parse(body);
+          } catch {
+            return raw;
+          }
+        }
+        return raw;
       } catch (e) {
         if (CFG.USE_DEMO_FALLBACK && !App.isDemo && isUnavailable(e)) {
           App.enableDemoMode();
@@ -179,6 +190,11 @@
       let m = normalized.match(/^\/catalog\/restaurants\/(\d+)\/tables$/);
       if (method === "GET" && m) {
         return this.tables(parseInt(m[1], 10), this.parseQuery(query));
+      }
+
+      m = normalized.match(/^\/catalog\/restaurants\/(\d+)\/menu$/);
+      if (method === "GET" && m) {
+        return CFG.DEMO.menus[parseInt(m[1], 10)] || [];
       }
 
       m = normalized.match(/^\/catalog\/restaurants\/(\d+)$/);
