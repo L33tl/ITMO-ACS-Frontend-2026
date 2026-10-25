@@ -11,7 +11,5 @@ COPY js /usr/share/nginx/html/js
 
 EXPOSE 80
 
-USER nobody
-
 HEALTHCHECK --interval=15s --timeout=3s --retries=5 \
     CMD wget --quiet --tries=1 --spider http://127.0.0.1/ || exit 1
