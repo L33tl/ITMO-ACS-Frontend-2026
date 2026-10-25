@@ -52,7 +52,6 @@
     sortSel.innerHTML =
       CFG.SORTS.map((s) => '<option value="' + s.value + '">' + s.label + "</option>").join("");
 
-    // Восстановить состояние из URL
     cuisineSel.value = state.cuisine_id;
     citySel.value = state.city;
     sortSel.value = state.sort_by;
@@ -60,7 +59,6 @@
     document.getElementById("filterMinPrice").value = state.min_price;
     document.getElementById("filterMaxPrice").value = state.max_price;
 
-    // Применение по нажатию Enter в текстовых полях
     ["filterName", "filterMinPrice", "filterMaxPrice"].forEach((id) => {
       document.getElementById(id).addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -94,7 +92,7 @@
   function resetFilters() {
     state = { ...DEFAULT_STATE };
     syncURL();
-    initFilterForm(); // пересоберёт значения из очищенного state
+    initFilterForm();
     load();
   }
 

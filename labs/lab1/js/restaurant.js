@@ -92,7 +92,6 @@
       (groups[cat] = groups[cat] || []).push(m);
     });
 
-    // Выводим категории последовательно в двух колонках
     const cats = Object.keys(groups);
     const mid = Math.ceil(cats.length / 2);
 
@@ -279,13 +278,11 @@
     const nameEl = document.getElementById("bookingRestoName");
     if (nameEl) nameEl.textContent = restaurant.name;
 
-    // Заполняем селект временных слотов
     slotInput.innerHTML = CFG.TIME_SLOTS.map(
       (s) =>
         '<option value="' + App.escapeHtml(s.label) + '">' + App.escapeHtml(s.label) + "</option>"
     ).join("");
 
-    // Только для открытых ресторанов
     if (restaurant.status !== "open") return;
 
     const modalEl = document.getElementById("bookingModal");
@@ -297,7 +294,7 @@
           "login.html?next=" + encodeURIComponent(window.location.pathname + window.location.search);
         return;
       }
-      // Сброс формы
+
       dateInput.value = App.todayISO();
       guestsInput.value = "2";
       slotInput.value = CFG.TIME_SLOTS[2].label;
@@ -419,7 +416,6 @@
       const booking = await App.api.post("/bookings", payload);
       bookingError.classList.add("d-none");
 
-      // Закрыть модалку бронирования, показать подтверждение
       if (bookingModalInstance) bookingModalInstance.hide();
 
       document.getElementById("successResto").textContent = restaurant.name;
@@ -431,7 +427,6 @@
 
       new bootstrap.Modal(document.getElementById("successModal")).show();
 
-      // Обновить доступные столики
       setTimeout(loadTables, 300);
     } catch (err) {
       bookingError.textContent = err.message || "Не удалось забронировать столик";
@@ -450,7 +445,6 @@
       return;
     }
 
-    // Минимальная дата = сегодня
     const dateInput = document.getElementById("bookDate");
     if (dateInput) dateInput.min = App.todayISO();
 

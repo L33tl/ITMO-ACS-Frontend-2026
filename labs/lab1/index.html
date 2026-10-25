@@ -217,7 +217,6 @@
     (function () {
       var App = window.App;
 
-      // Быстрый поиск с главной
       document.getElementById("heroSearch").addEventListener("submit", function (e) {
         e.preventDefault();
         var params = new URLSearchParams();
@@ -228,7 +227,6 @@
         window.location.href = "restaurants.html" + (params.toString() ? "?" + params.toString() : "");
       });
 
-      // Популярные рестораны + счётчик
       App.api.get("/catalog/restaurants?limit=3&sort_by=rating_desc").then(function (data) {
         var stat = document.getElementById("statRestaurants");
         if (stat && data.total) stat.textContent = data.total;
