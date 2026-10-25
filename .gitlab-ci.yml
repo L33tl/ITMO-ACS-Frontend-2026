@@ -27,7 +27,7 @@ build-master:
   extends: .build
   script:
     - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u "$CI_REGISTRY_USER" --password-stdin
-    - docker build -t $IMAGE_REGISTRY/$SERVICE:$CI_COMMIT_SHA -t $IMAGE_REGISTRY/$SERVICE:latest .
+    - docker build -t --provenance=false $IMAGE_REGISTRY/$SERVICE:$CI_COMMIT_SHA -t $IMAGE_REGISTRY/$SERVICE:latest .
     - docker push $IMAGE_REGISTRY/$SERVICE:$CI_COMMIT_SHA
     - docker push $IMAGE_REGISTRY/$SERVICE:latest
   after_script:
