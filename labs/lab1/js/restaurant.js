@@ -41,14 +41,14 @@
       "<div>" + App.stars(r.avg_rating) +
       ' <span class="text-white-50">' + (Number(r.avg_rating) || 0).toFixed(1) +
       " · " + (r.reviews_count || 0) + " отзывов</span></div>" +
-      '<span class="text-white-50"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>' +
+      '<span class="text-white-50"><svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-geo-alt"></use></svg>' +
       App.cityLabel(r.city) + ", " + App.escapeHtml(r.address || "") + "</span>" +
       "</div></div></div>";
 
     const btn = document.getElementById("btnBookTable");
     if (r.status !== "open") {
       btn.disabled = true;
-      btn.innerHTML = '<i class="bi bi-x-circle me-2" aria-hidden="true"></i>Бронирование недоступно';
+      btn.innerHTML = '<svg class="icon me-2" aria-hidden="true"><use href="img/sprite.svg#icon-x-circle"></use></svg>Бронирование недоступно';
     }
   }
 
@@ -159,7 +159,7 @@
 
     if (!reviews.length) {
       wrap.innerHTML =
-        '<div class="empty-state"><div class="empty-icon"><i class="bi bi-chat-square-text" aria-hidden="true"></i></div>' +
+        '<div class="empty-state"><div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-chat-square-text"></use></svg></div>' +
         '<h3 class="mt-3 fs-5">Отзывов пока нет</h3><p class="mb-0">Станьте первым гостем, который оставит отзыв!</p></div>';
       return;
     }
@@ -370,7 +370,7 @@
               '<div class="table-option" role="button" tabindex="0" aria-pressed="false" data-table-id="' + t.id + '" data-capacity="' + t.capacity + '" ' +
               'data-label="' + App.escapeHtml(t.label || "Столик") + '" aria-label="' + App.escapeHtml(t.label || "Столик") + ', мест: ' + t.capacity + '">' +
               '<div class="d-flex align-items-center gap-2">' +
-              '<span class="table-capacity"><i class="bi bi-people-fill" aria-hidden="true"></i> ' + t.capacity + "</span>" +
+              '<span class="table-capacity"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-people-fill"></use></svg> ' + t.capacity + "</span>" +
               "</div>" +
               '<div class="small mt-1">' + App.escapeHtml(t.label || "Столик") + "</div>" +
               "</div></div>"

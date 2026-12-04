@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
@@ -19,7 +18,7 @@
   <!-- ======================= Navbar ======================= -->
   <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top" aria-label="Основная навигация">
     <div class="container">
-      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon" aria-hidden="true"></i>Столик</a>
+      <a class="navbar-brand" href="index.html"><svg class="icon brand-icon" aria-hidden="true"><use href="img/sprite.svg#icon-egg-fried"></use></svg>Столик</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
         <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -39,7 +38,7 @@
             <span id="navUserName" class="d-none d-md-inline"></span>
           </a>
           <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти" aria-label="Выйти">
-            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-box-arrow-right"></use></svg>
           </a>
         </div>
       </div>
@@ -49,7 +48,7 @@
   <main id="main-content" tabindex="-1" class="py-4">
     <div class="container">
       <a href="restaurants.html" class="meta-text text-decoration-none d-inline-flex align-items-center gap-1 mb-3">
-        <i class="bi bi-arrow-left" aria-hidden="true"></i> К списку ресторанов
+        <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-arrow-left"></use></svg> К списку ресторанов
       </a>
 
       <!-- Баннер с названием -->
@@ -59,25 +58,25 @@
       <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-egg-fried tile-icon" aria-hidden="true"></i>
+            <svg class="icon tile-icon" aria-hidden="true"><use href="img/sprite.svg#icon-egg-fried"></use></svg>
             <div><div class="tile-label">Кухня</div><div class="tile-value" id="tileCuisine">—</div></div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-cash-coin tile-icon" aria-hidden="true"></i>
+            <svg class="icon tile-icon" aria-hidden="true"><use href="img/sprite.svg#icon-cash-coin"></use></svg>
             <div><div class="tile-label">Средний чек</div><div class="tile-value" id="tilePrice">—</div></div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-geo-alt tile-icon" aria-hidden="true"></i>
+            <svg class="icon tile-icon" aria-hidden="true"><use href="img/sprite.svg#icon-geo-alt"></use></svg>
             <div class="min-w-0"><div class="tile-label">Адрес</div><div class="tile-value" id="tileAddress">—</div></div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-star tile-icon" aria-hidden="true"></i>
+            <svg class="icon tile-icon" aria-hidden="true"><use href="img/sprite.svg#icon-star"></use></svg>
             <div><div class="tile-label">Рейтинг</div><div class="tile-value" id="tileRating">—</div></div>
           </div>
         </div>
@@ -96,7 +95,7 @@
           <div class="meta-text">Выберите дату, время и свободный столик — подтверждение придёт мгновенно.</div>
         </div>
         <button class="btn btn-gold btn-lg" id="btnBookTable">
-          <i class="bi bi-calendar-plus me-2" aria-hidden="true"></i>Забронировать столик
+          <svg class="icon me-2" aria-hidden="true"><use href="img/sprite.svg#icon-calendar-plus"></use></svg>Забронировать столик
         </button>
       </div>
 
@@ -105,19 +104,19 @@
         <li class="nav-item" role="presentation">
           <button class="nav-link active" id="tabMenuBtn" data-bs-toggle="tab" data-bs-target="#tabMenu"
                   type="button" role="tab" aria-controls="tabMenu" aria-selected="true">
-            <i class="bi bi-journal-text me-1" aria-hidden="true"></i>Меню
+            <svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-journal-text"></use></svg>Меню
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="tabPhotosBtn" data-bs-toggle="tab" data-bs-target="#tabPhotos"
                   type="button" role="tab" aria-controls="tabPhotos" aria-selected="false" tabindex="-1">
-            <i class="bi bi-images me-1" aria-hidden="true"></i>Фото
+            <svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-images"></use></svg>Фото
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="tabReviewsBtn" data-bs-toggle="tab" data-bs-target="#tabReviews"
                   type="button" role="tab" aria-controls="tabReviews" aria-selected="false" tabindex="-1">
-            <i class="bi bi-chat-square-text me-1" aria-hidden="true"></i>Отзывы
+            <svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-chat-square-text"></use></svg>Отзывы
           </button>
         </li>
       </ul>
@@ -134,7 +133,7 @@
         <div class="tab-pane fade" id="tabReviews" role="tabpanel" aria-labelledby="tabReviewsBtn" tabindex="0">
           <!-- Форма отзыва -->
           <div id="reviewNotAuthed" class="alert alert-info py-3 d-none" role="status">
-            <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+            <svg class="icon me-2" aria-hidden="true"><use href="img/sprite.svg#icon-info-circle"></use></svg>
             <a href="login.html" class="fw-bold">Войдите</a>, чтобы оставить отзыв о ресторане.
           </div>
 
@@ -167,7 +166,7 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1" aria-hidden="true"></i>Столик</div>
+          <div class="h5 text-white mb-2"><svg class="icon text-gold me-1" aria-hidden="true"><use href="img/sprite.svg#icon-egg-fried"></use></svg>Столик</div>
           <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
         </div>
         <nav class="col-6 col-lg-2" aria-label="Разделы сайта">
@@ -189,9 +188,9 @@
         <div class="col-lg-4">
           <h3>Контакты</h3>
           <ul class="list-unstyled small">
-            <li class="mb-1"><i class="bi bi-telephone me-2" aria-hidden="true"></i>+7 (800) 555-01-23</li>
-            <li class="mb-1"><i class="bi bi-envelope me-2" aria-hidden="true"></i>hello@stolik.ru</li>
-            <li class="mb-1"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Санкт-Петербург, ул. Программистов, 1</li>
+            <li class="mb-1"><svg class="icon me-2" aria-hidden="true"><use href="img/sprite.svg#icon-telephone"></use></svg>+7 (800) 555-01-23</li>
+            <li class="mb-1"><svg class="icon me-2" aria-hidden="true"><use href="img/sprite.svg#icon-envelope"></use></svg>hello@stolik.ru</li>
+            <li class="mb-1"><svg class="icon me-2" aria-hidden="true"><use href="img/sprite.svg#icon-geo-alt"></use></svg>Санкт-Петербург, ул. Программистов, 1</li>
           </ul>
         </div>
       </div>
@@ -206,7 +205,7 @@
       <div class="modal-content border-0 rounded-4 overflow-hidden">
         <div class="modal-header border-0 p-4 pb-0">
           <div>
-            <h2 class="modal-title fs-5" id="bookingModalLabel"><i class="bi bi-calendar-plus me-2 text-gold" aria-hidden="true"></i>Бронирование столика</h2>
+            <h2 class="modal-title fs-5" id="bookingModalLabel"><svg class="icon me-2 text-gold" aria-hidden="true"><use href="img/sprite.svg#icon-calendar-plus"></use></svg>Бронирование столика</h2>
             <div class="meta-text small" id="bookingRestoName"></div>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
@@ -242,7 +241,7 @@
 
           <div class="d-flex justify-content-end mt-3">
             <button class="btn btn-outline-gold" id="btnShowTables">
-              <i class="bi bi-table me-1" aria-hidden="true"></i>Показать свободные столики
+              <svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-table"></use></svg>Показать свободные столики
             </button>
           </div>
 
@@ -256,7 +255,7 @@
         <div class="modal-footer border-0 p-4 pt-0">
           <button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
           <button class="btn btn-gold" id="btnConfirmBooking" disabled>
-            <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Подтвердить бронирование
+            <svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-check2-circle"></use></svg>Подтвердить бронирование
           </button>
         </div>
       </div>
@@ -268,7 +267,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 rounded-4 overflow-hidden text-center">
         <div class="p-4 text-white" style="background:linear-gradient(135deg,#2e9e6b,#1c7a50);">
-          <div class="fs-1"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
+          <div class="fs-1"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-check-circle-fill"></use></svg></div>
           <h2 class="mb-0 fs-4" id="successTitle">Столик забронирован!</h2>
         </div>
         <div class="modal-body p-4">

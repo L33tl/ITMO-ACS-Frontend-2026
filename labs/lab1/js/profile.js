@@ -74,7 +74,7 @@
     if (!bookings.length) {
       wrap.innerHTML =
         '<div class="empty-state">' +
-        '<div class="empty-icon"><i class="bi bi-calendar-x" aria-hidden="true"></i></div>' +
+        '<div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-calendar-x"></use></svg></div>' +
         '<h3 class="mt-3 fs-5">Бронирований пока нет</h3>' +
         '<p class="mb-0">Найдите ресторан по вкусу и забронируйте столик.</p>' +
         '<a href="restaurants.html" class="btn btn-gold mt-3">Найти ресторан</a>' +
@@ -105,9 +105,9 @@
             '<span class="badge-status ' + status + '">' + App.statusLabel(status) + "</span>" +
             "</div>" +
             '<div class="meta-text small mt-1">' +
-            '<i class="bi bi-calendar-event me-1" aria-hidden="true"></i>' + App.formatDate(b.booking_date) +
-            ' <i class="bi bi-clock ms-2 me-1" aria-hidden="true"></i>' + App.formatTime(b.start_time) + " – " + App.formatTime(b.end_time) +
-            ' <i class="bi bi-people ms-2 me-1" aria-hidden="true"></i>' + (b.guests_count || "—") + " гост." +
+            '<svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-calendar-event"></use></svg>' + App.formatDate(b.booking_date) +
+            ' <svg class="icon ms-2 me-1" aria-hidden="true"><use href="img/sprite.svg#icon-clock"></use></svg>' + App.formatTime(b.start_time) + " – " + App.formatTime(b.end_time) +
+            ' <svg class="icon ms-2 me-1" aria-hidden="true"><use href="img/sprite.svg#icon-people"></use></svg>' + (b.guests_count || "—") + " гост." +
             "</div></div>" +
             '<div class="text-end">' +
             '<div class="meta-text small">№ ' + b.id + "</div>" +

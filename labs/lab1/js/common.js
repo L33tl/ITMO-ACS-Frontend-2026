@@ -65,12 +65,12 @@
     btn.type = "button";
     btn.className = "theme-toggle ms-2";
     btn.setAttribute("data-theme-toggle", "");
-    btn.innerHTML = '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+    btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-moon-stars"></use></svg>';
 
     function render() {
       const dark = document.documentElement.getAttribute("data-bs-theme") === "dark";
-      const icon = btn.querySelector("i");
-      if (icon) icon.className = dark ? "bi bi-sun" : "bi bi-moon-stars";
+      const icon = btn.querySelector("use");
+      if (icon) icon.setAttribute("href", "img/sprite.svg#" + (dark ? "icon-sun" : "icon-moon-stars"));
       const label = dark ? "Включить светлую тему" : "Включить тёмную тему";
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
@@ -228,7 +228,7 @@
   App.renderError = function (container, message) {
     container.innerHTML =
       '<div class="empty-state" role="alert">' +
-      '<div class="empty-icon"><i class="bi bi-cloud-slash" aria-hidden="true"></i></div>' +
+      '<div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-cloud-slash"></use></svg></div>' +
       '<h3 class="mt-3 fs-5">Что-то пошло не так</h3>' +
       '<p class="mb-0">' + App.escapeHtml(message || "Не удалось загрузить данные") + "</p>" +
       "</div>";

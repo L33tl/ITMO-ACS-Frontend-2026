@@ -9,6 +9,8 @@ COPY index.html login.html register.html \
 COPY css /usr/share/nginx/html/css
 COPY js /usr/share/nginx/html/js
 
+COPY img /usr/share/nginx/html/img
+
 EXPOSE 80
 
 HEALTHCHECK --interval=15s --timeout=3s --retries=5 \

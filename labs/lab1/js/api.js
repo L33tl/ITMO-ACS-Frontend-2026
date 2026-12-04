@@ -45,7 +45,7 @@
     banner.className = "demo-banner";
     banner.setAttribute("role", "status");
     banner.innerHTML =
-      '<i class="bi bi-info-circle-fill" aria-hidden="true"></i>' +
+      '<svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-info-circle-fill"></use></svg>' +
       "<span>Демо-режим: API-сервер недоступен, используются локальные данные.</span>" +
       '<button type="button" class="btn-close-demo" aria-label="Закрыть">&times;</button>';
     banner.querySelector(".btn-close-demo").addEventListener("click", () => banner.remove());

@@ -150,7 +150,7 @@
     if (!items.length) {
       grid.innerHTML =
         '<div class="col-12"><div class="empty-state">' +
-        '<div class="empty-icon"><i class="bi bi-search" aria-hidden="true"></i></div>' +
+        '<div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-search"></use></svg></div>' +
         '<h3 class="mt-3 fs-5">Ничего не найдено</h3>' +
         "<p class=\"mb-0\">Попробуйте изменить параметры фильтрации или сбросить их.</p>" +
         "</div></div>";
@@ -166,7 +166,7 @@
           '<a href="restaurant.html?id=' + r.id + '" class="card-img-wrap">' +
           '<img src="' + App.restaurantPhoto(r) + '" alt="' + App.escapeHtml(r.name) + '" loading="lazy">' +
           '<span class="status-badge ' + statusClass + '">' + App.statusLabel(r.status) + "</span>" +
-          '<span class="rating-badge" aria-label="Рейтинг ' + (Number(r.avg_rating) || 0).toFixed(1) + ' из 5"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>' + (Number(r.avg_rating) || 0).toFixed(1) + "</span>" +
+          '<span class="rating-badge" aria-label="Рейтинг ' + (Number(r.avg_rating) || 0).toFixed(1) + ' из 5"><svg class="icon me-1" aria-hidden="true"><use href="img/sprite.svg#icon-star-fill"></use></svg>' + (Number(r.avg_rating) || 0).toFixed(1) + "</span>" +
           "</a>" +
           '<div class="card-body d-flex flex-column">' +
           '<div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
@@ -179,7 +179,7 @@
           (r.description && r.description.length > 120 ? "…" : "") +
           "</p>" +
           '<div class="d-flex align-items-center gap-2 mb-2">' +
-          '<i class="bi bi-geo-alt meta-text" aria-hidden="true"></i><span class="meta-text">' +
+          '<svg class="icon meta-text" aria-hidden="true"><use href="img/sprite.svg#icon-geo-alt"></use></svg><span class="meta-text">' +
           App.cityLabel(r.city) + ", " + App.escapeHtml(r.address || "") +
           "</span></div>" +
           '<div class="d-flex justify-content-between align-items-center border-top pt-3">' +
@@ -217,7 +217,7 @@
     };
 
     let html = "";
-    html += pageLink(current - 1, '<i class="bi bi-chevron-left" aria-hidden="true"></i>', false, current === 1, "Предыдущая страница");
+    html += pageLink(current - 1, '<svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-chevron-left"></use></svg>', false, current === 1, "Предыдущая страница");
 
     const start = Math.max(1, current - 2);
     const end = Math.min(totalPages, current + 2);
@@ -231,7 +231,7 @@
     if (end < totalPages - 1) html += '<li class="page-item disabled"><span class="page-link" aria-hidden="true">…</span></li>';
     if (end < totalPages) html += pageLink(totalPages, String(totalPages), false, false, "Страница " + totalPages);
 
-    html += pageLink(current + 1, '<i class="bi bi-chevron-right" aria-hidden="true"></i>', false, current === totalPages, "Следующая страница");
+    html += pageLink(current + 1, '<svg class="icon" aria-hidden="true"><use href="img/sprite.svg#icon-chevron-right"></use></svg>', false, current === totalPages, "Следующая страница");
     el.innerHTML = html;
 
     el.querySelectorAll("[data-page]").forEach((link) => {

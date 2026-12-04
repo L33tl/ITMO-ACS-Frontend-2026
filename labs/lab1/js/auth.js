@@ -58,8 +58,8 @@
         target.type = show ? "text" : "password";
         btn.setAttribute("aria-pressed", show ? "true" : "false");
         btn.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
-        const icon = btn.querySelector("i");
-        if (icon) icon.className = show ? "bi bi-eye-slash" : "bi bi-eye";
+        const icon = btn.querySelector("use");
+        if (icon) icon.setAttribute("href", "img/sprite.svg#" + (show ? "icon-eye-slash" : "icon-eye"));
       });
     });
 

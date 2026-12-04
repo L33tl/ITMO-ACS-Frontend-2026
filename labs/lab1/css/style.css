@@ -59,6 +59,15 @@ a {
   text-decoration: none;
 }
 
+.icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
 .btn-gold {
   --bs-btn-bg: var(--tb-gold);
   --bs-btn-border-color: var(--tb-gold);
