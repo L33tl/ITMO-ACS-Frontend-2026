@@ -45,6 +45,7 @@
     const wrap = document.getElementById("bookingsList");
     const summary = document.getElementById("bookingsSummary");
 
+    wrap.setAttribute("aria-busy", "true");
     App.renderLoading(wrap, "Загружаем историю бронирований…");
     if (summary) summary.textContent = "";
 
@@ -52,6 +53,7 @@
       const bookings = await App.api.get("/bookings");
       await loadRestaurantMap();
       renderBookings(bookings);
+      wrap.setAttribute("aria-busy", "false");
       if (summary) {
         summary.textContent = "Всего бронирований: " + bookings.length;
       }
@@ -61,6 +63,7 @@
         window.location.href = "login.html?next=profile.html";
         return;
       }
+      wrap.setAttribute("aria-busy", "false");
       App.renderError(wrap, err.message || "Не удалось загрузить бронирования");
     }
   }
@@ -71,8 +74,8 @@
     if (!bookings.length) {
       wrap.innerHTML =
         '<div class="empty-state">' +
-        '<div class="empty-icon"><i class="bi bi-calendar-x"></i></div>' +
-        '<h5 class="mt-3">Бронирований пока нет</h5>' +
+        '<div class="empty-icon"><i class="bi bi-calendar-x" aria-hidden="true"></i></div>' +
+        '<h3 class="mt-3 fs-5">Бронирований пока нет</h3>' +
         '<p class="mb-0">Найдите ресторан по вкусу и забронируйте столик.</p>' +
         '<a href="restaurants.html" class="btn btn-gold mt-3">Найти ресторан</a>' +
         "</div>";
@@ -92,9 +95,9 @@
           return (
             '<div class="col-12">' +
             '<div class="booking-row p-3 d-flex flex-wrap align-items-center gap-3">' +
-            '<a href="' + link + '" class="rounded-4 overflow-hidden flex-shrink-0" ' +
+            '<a href="' + link + '" class="rounded-4 overflow-hidden flex-shrink-0" aria-label="' + App.escapeHtml(name) + '" ' +
             (photo ? 'style="width:96px;height:72px;"' : 'style="width:96px;height:72px;background:linear-gradient(135deg,#3a4356,#242c3b);"') + ">" +
-            (photo ? '<img src="' + photo + '" alt="' + App.escapeHtml(name) + '" style="width:100%;height:100%;object-fit:cover;">' : "") +
+            (photo ? '<img src="' + photo + '" alt="" style="width:100%;height:100%;object-fit:cover;">' : "") +
             "</a>" +
             '<div class="flex-grow-1 min-w-0">' +
             '<div class="d-flex flex-wrap align-items-center gap-2">' +
@@ -102,9 +105,9 @@
             '<span class="badge-status ' + status + '">' + App.statusLabel(status) + "</span>" +
             "</div>" +
             '<div class="meta-text small mt-1">' +
-            '<i class="bi bi-calendar-event me-1"></i>' + App.formatDate(b.booking_date) +
-            ' <i class="bi bi-clock ms-2 me-1"></i>' + App.formatTime(b.start_time) + " – " + App.formatTime(b.end_time) +
-            ' <i class="bi bi-people ms-2 me-1"></i>' + (b.guests_count || "—") + " гост." +
+            '<i class="bi bi-calendar-event me-1" aria-hidden="true"></i>' + App.formatDate(b.booking_date) +
+            ' <i class="bi bi-clock ms-2 me-1" aria-hidden="true"></i>' + App.formatTime(b.start_time) + " – " + App.formatTime(b.end_time) +
+            ' <i class="bi bi-people ms-2 me-1" aria-hidden="true"></i>' + (b.guests_count || "—") + " гост." +
             "</div></div>" +
             '<div class="text-end">' +
             '<div class="meta-text small">№ ' + b.id + "</div>" +

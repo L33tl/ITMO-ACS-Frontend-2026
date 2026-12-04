@@ -6,15 +6,20 @@
   function setInvalid(input, message) {
     const formControl = input.closest(".form-control, .form-select");
     input.classList.add("is-invalid");
+    input.setAttribute("aria-invalid", "true");
     let feedback = input.parentElement.querySelector(".invalid-feedback");
     if (!feedback && formControl) {
       feedback = formControl.parentElement.querySelector(".invalid-feedback");
     }
-    if (feedback) feedback.textContent = message;
+    if (feedback) {
+      feedback.textContent = message;
+      if (feedback.id) input.setAttribute("aria-describedby", feedback.id);
+    }
   }
 
   function setValid(input) {
     input.classList.remove("is-invalid");
+    input.setAttribute("aria-invalid", "false");
   }
 
   function validateField(input, check) {
@@ -51,7 +56,10 @@
         if (!target) return;
         const show = target.type === "password";
         target.type = show ? "text" : "password";
-        btn.querySelector("i").className = show ? "bi bi-eye-slash" : "bi bi-eye";
+        btn.setAttribute("aria-pressed", show ? "true" : "false");
+        btn.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
+        const icon = btn.querySelector("i");
+        if (icon) icon.className = show ? "bi bi-eye-slash" : "bi bi-eye";
       });
     });
 
@@ -62,7 +70,11 @@
       const okEmail = validateField(emailInput, (v) => EMAIL_RE.test(v));
       const okPass = validateField(passwordInput, (v) => v.length > 0);
 
-      if (!okEmail || !okPass) return;
+      if (!okEmail || !okPass) {
+        const firstInvalid = form.querySelector(".is-invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
 
       submitBtn.disabled = true;
       const spinner = submitBtn.querySelector(".spinner-border");
@@ -108,7 +120,11 @@
       const okPass = validateField(passInput, (v) => v.length >= 6);
       const okPass2 = validateField(pass2Input, (v) => v === passInput.value);
 
-      if (!okName || !okEmail || !okPhone || !okPass || !okPass2) return;
+      if (!okName || !okEmail || !okPhone || !okPass || !okPass2) {
+        const firstInvalid = form.querySelector(".is-invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
 
       submitBtn.disabled = true;
       const spinner = submitBtn.querySelector(".spinner-border");

@@ -10,7 +10,7 @@
   const demoMenu = () => (restaurant ? CFG.DEMO.menus[restaurant.id] || [] : []);
 
     async function loadRestaurant(id) {
-    const main = document.getElementById("restoMain");
+    const main = document.getElementById("main-content");
     try {
       restaurant = await App.api.get("/catalog/restaurants/" + id);
       document.title = restaurant.name + " — Столик";
@@ -41,14 +41,14 @@
       "<div>" + App.stars(r.avg_rating) +
       ' <span class="text-white-50">' + (Number(r.avg_rating) || 0).toFixed(1) +
       " · " + (r.reviews_count || 0) + " отзывов</span></div>" +
-      '<span class="text-white-50"><i class="bi bi-geo-alt me-1"></i>' +
+      '<span class="text-white-50"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>' +
       App.cityLabel(r.city) + ", " + App.escapeHtml(r.address || "") + "</span>" +
       "</div></div></div>";
 
     const btn = document.getElementById("btnBookTable");
     if (r.status !== "open") {
       btn.disabled = true;
-      btn.innerHTML = '<i class="bi bi-x-circle me-2"></i>Бронирование недоступно';
+      btn.innerHTML = '<i class="bi bi-x-circle me-2" aria-hidden="true"></i>Бронирование недоступно';
     }
   }
 
@@ -116,7 +116,7 @@
           )
           .join("");
         return (
-          '<h5 class="font-display mb-0 mt-1">' + App.escapeHtml(cat) + "</h5>" +
+          '<h3 class="font-display fs-5 mb-0 mt-1">' + App.escapeHtml(cat) + "</h3>" +
           "<div>" + rows + "</div>"
         );
       })
@@ -159,8 +159,8 @@
 
     if (!reviews.length) {
       wrap.innerHTML =
-        '<div class="empty-state"><div class="empty-icon"><i class="bi bi-chat-square-text"></i></div>' +
-        '<h5 class="mt-3">Отзывов пока нет</h5><p class="mb-0">Станьте первым гостем, который оставит отзыв!</p></div>';
+        '<div class="empty-state"><div class="empty-icon"><i class="bi bi-chat-square-text" aria-hidden="true"></i></div>' +
+        '<h3 class="mt-3 fs-5">Отзывов пока нет</h3><p class="mb-0">Станьте первым гостем, который оставит отзыв!</p></div>';
       return;
     }
 
@@ -171,7 +171,7 @@
           (rev) =>
             '<div class="col-12">' +
             '<div class="review-card d-flex gap-3">' +
-            '<div class="review-avatar flex-shrink-0">' +
+            '<div class="review-avatar flex-shrink-0" aria-hidden="true">' +
             App.escapeHtml(App.initials(reviewAuthor(rev))) +
             "</div>" +
             '<div class="min-w-0">' +
@@ -256,8 +256,10 @@
 
   function highlightStars(n) {
     document.querySelectorAll("[data-star]").forEach((star) => {
-      star.classList.toggle("text-warning", parseInt(star.dataset.star, 10) <= n);
-      star.classList.toggle("text-secondary", parseInt(star.dataset.star, 10) > n);
+      const value = parseInt(star.dataset.star, 10);
+      star.classList.toggle("text-warning", value <= n);
+      star.classList.toggle("text-secondary", value > n);
+      star.setAttribute("aria-pressed", value <= n ? "true" : "false");
     });
   }
 
@@ -342,7 +344,7 @@
     }
 
     tableList.innerHTML =
-      '<div class="py-3 text-center"><div class="spinner-border spinner-border-sm text-warning" role="status"></div></div>';
+      '<div class="py-3 text-center"><div class="spinner-border spinner-border-sm text-warning" role="status"><span class="visually-hidden">Загрузка…</span></div></div>';
     bookingError.classList.add("d-none");
     selectedTable = null;
     document.getElementById("btnConfirmBooking").disabled = true;
@@ -365,10 +367,10 @@
           .map(
             (t) =>
               '<div class="col-6">' +
-              '<div class="table-option" data-table-id="' + t.id + '" data-capacity="' + t.capacity + '" ' +
-              'data-label="' + App.escapeHtml(t.label || "Столик") + '">' +
+              '<div class="table-option" role="button" tabindex="0" aria-pressed="false" data-table-id="' + t.id + '" data-capacity="' + t.capacity + '" ' +
+              'data-label="' + App.escapeHtml(t.label || "Столик") + '" aria-label="' + App.escapeHtml(t.label || "Столик") + ', мест: ' + t.capacity + '">' +
               '<div class="d-flex align-items-center gap-2">' +
-              '<span class="table-capacity"><i class="bi bi-people-fill"></i> ' + t.capacity + "</span>" +
+              '<span class="table-capacity"><i class="bi bi-people-fill" aria-hidden="true"></i> ' + t.capacity + "</span>" +
               "</div>" +
               '<div class="small mt-1">' + App.escapeHtml(t.label || "Столик") + "</div>" +
               "</div></div>"
@@ -377,15 +379,26 @@
         "</div>";
 
       tableList.querySelectorAll(".table-option").forEach((el) => {
-        el.addEventListener("click", () => {
-          tableList.querySelectorAll(".table-option").forEach((x) => x.classList.remove("selected"));
+        const select = () => {
+          tableList.querySelectorAll(".table-option").forEach((x) => {
+            x.classList.remove("selected");
+            x.setAttribute("aria-pressed", "false");
+          });
           el.classList.add("selected");
+          el.setAttribute("aria-pressed", "true");
           selectedTable = {
             id: parseInt(el.dataset.tableId, 10),
             capacity: parseInt(el.dataset.capacity, 10),
             label: el.dataset.label,
           };
           document.getElementById("btnConfirmBooking").disabled = false;
+        };
+        el.addEventListener("click", select);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            select();
+          }
         });
       });
     } catch (err) {
@@ -439,7 +452,7 @@
     const params = new URLSearchParams(window.location.search);
     const id = parseInt(params.get("id"), 10);
 
-    const main = document.getElementById("restoMain");
+    const main = document.getElementById("main-content");
     if (!id || Number.isNaN(id)) {
       App.renderError(main, "Ресторан не указан. Вернитесь к поиску.");
       return;

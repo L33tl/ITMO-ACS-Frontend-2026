@@ -2,6 +2,34 @@
   const App = (window.App = window.App || {});
   const CFG = window.APP_CONFIG;
 
+  const THEME_KEY = "stolik_theme";
+
+  function storedTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function systemTheme() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-bs-theme", theme);
+  }
+
+  applyTheme(storedTheme() || systemTheme());
+
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+      if (!storedTheme()) applyTheme(e.matches ? "dark" : "light");
+    });
+  }
+
     App.initNavbar = function () {
     const user = App.session.user();
     const authed = App.session.isAuthed();
@@ -27,6 +55,42 @@
         window.location.href = btn.dataset.redirect || "index.html";
       });
     });
+  };
+
+  App.initThemeToggle = function () {
+    const nav = document.querySelector(".navbar-tb .navbar-collapse");
+    if (!nav || nav.querySelector("[data-theme-toggle]")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-toggle ms-2";
+    btn.setAttribute("data-theme-toggle", "");
+    btn.innerHTML = '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+
+    function render() {
+      const dark = document.documentElement.getAttribute("data-bs-theme") === "dark";
+      const icon = btn.querySelector("i");
+      if (icon) icon.className = dark ? "bi bi-sun" : "bi bi-moon-stars";
+      const label = dark ? "Включить светлую тему" : "Включить тёмную тему";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    }
+
+    btn.addEventListener("click", function () {
+      const next =
+        document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {
+        /* localStorage может быть недоступен */
+      }
+      render();
+    });
+
+    nav.appendChild(btn);
+    render();
   };
 
     App.escapeHtml = function (str) {
@@ -102,7 +166,7 @@
     const r = Math.max(0, Math.min(5, Number(rating) || 0));
     const percent = (r / 5) * 100;
     return (
-      '<span class="stars" aria-label="Рейтинг ' + r.toFixed(1) + ' из 5">' +
+      '<span class="stars" role="img" aria-label="Рейтинг ' + r.toFixed(1) + ' из 5">' +
       '<span>★★★★★</span>' +
       '<span class="stars-fill" style="width:' + percent + '%">★★★★★</span>' +
       "</span>"
@@ -156,16 +220,16 @@
     App.renderLoading = function (container, message) {
     container.innerHTML =
       '<div class="spinner-wrap"><div class="text-center">' +
-      '<div class="spinner-border text-warning" role="status"></div>' +
+      '<div class="spinner-border text-warning" role="status"><span class="visually-hidden">Загрузка…</span></div>' +
       '<div class="mt-3 meta-text">' + App.escapeHtml(message || "Загрузка…") + "</div>" +
       "</div></div>";
   };
 
   App.renderError = function (container, message) {
     container.innerHTML =
-      '<div class="empty-state">' +
-      '<div class="empty-icon"><i class="bi bi-cloud-slash"></i></div>' +
-      '<h5 class="mt-3">Что-то пошло не так</h5>' +
+      '<div class="empty-state" role="alert">' +
+      '<div class="empty-icon"><i class="bi bi-cloud-slash" aria-hidden="true"></i></div>' +
+      '<h3 class="mt-3 fs-5">Что-то пошло не так</h3>' +
       '<p class="mb-0">' + App.escapeHtml(message || "Не удалось загрузить данные") + "</p>" +
       "</div>";
   };
@@ -183,7 +247,7 @@
     toast.innerHTML =
       '<div class="d-flex">' +
       '<div class="toast-body">' + App.escapeHtml(message) + "</div>" +
-      '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>' +
+      '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>' +
       "</div>";
     const wrap = document.getElementById("toastWrap");
     if (!wrap) return;
@@ -202,12 +266,15 @@
 
     document.addEventListener("DOMContentLoaded", () => {
     App.initNavbar();
+    App.initThemeToggle();
 
     if (!document.getElementById("toastWrap")) {
       const wrap = document.createElement("div");
       wrap.id = "toastWrap";
       wrap.className = "toast-container position-fixed bottom-0 end-0 p-3";
       wrap.style.zIndex = "1090";
+      wrap.setAttribute("aria-live", "polite");
+      wrap.setAttribute("aria-atomic", "true");
       document.body.appendChild(wrap);
     }
   });

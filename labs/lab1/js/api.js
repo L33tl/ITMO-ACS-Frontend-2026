@@ -43,8 +43,9 @@
     const banner = document.createElement("div");
     banner.id = "demoModeBanner";
     banner.className = "demo-banner";
+    banner.setAttribute("role", "status");
     banner.innerHTML =
-      '<i class="bi bi-info-circle-fill"></i>' +
+      '<i class="bi bi-info-circle-fill" aria-hidden="true"></i>' +
       "<span>Демо-режим: API-сервер недоступен, используются локальные данные.</span>" +
       '<button type="button" class="btn-close-demo" aria-label="Закрыть">&times;</button>';
     banner.querySelector(".btn-close-demo").addEventListener("click", () => banner.remove());

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Поиск ресторанов с фильтрацией по кухне, городу и среднему чеку в сервисе «Столик».">
   <title>Поиск ресторанов — Столик</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +14,15 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
   <!-- ======================= Navbar ======================= -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top" aria-label="Основная навигация">
     <div class="container">
-      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon" aria-hidden="true"></i>Столик</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
-        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -31,12 +34,12 @@
           <a href="register.html" class="btn btn-gold btn-sm">Регистрация</a>
         </div>
         <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
-          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-            <span class="avatar-sm" id="navUserAvatar"></span>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" aria-label="Личный кабинет">
+            <span class="avatar-sm" id="navUserAvatar" aria-hidden="true"></span>
             <span id="navUserName" class="d-none d-md-inline"></span>
           </a>
-          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
-            <i class="bi bi-box-arrow-right"></i>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти" aria-label="Выйти">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -52,13 +55,13 @@
   </header>
 
   <!-- ======================= Фильтры + результаты ======================= -->
-  <main class="py-4">
+  <main id="main-content" tabindex="-1" class="py-4">
     <div class="container">
       <div class="row g-4">
         <!-- Боковая панель фильтров -->
-        <aside class="col-lg-3">
+        <aside class="col-lg-3" aria-labelledby="filtersTitle">
           <div class="card filter-card p-3 sticky-lg-top" style="top:96px;">
-            <h5 class="mb-3"><i class="bi bi-funnel me-2 text-gold"></i>Фильтры</h5>
+            <h2 class="mb-3 fs-5" id="filtersTitle"><i class="bi bi-funnel me-2 text-gold" aria-hidden="true"></i>Фильтры</h2>
 
             <div class="mb-3">
               <label class="form-label" for="filterName">Название</label>
@@ -75,17 +78,19 @@
               <select class="form-select" id="filterCity"></select>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label">Цена (средний чек)</label>
+            <div class="mb-3" role="group" aria-labelledby="priceGroupLabel">
+              <span class="form-label d-block" id="priceGroupLabel">Цена (средний чек)</span>
               <div class="input-group input-group-sm mb-2">
-                <span class="input-group-text">от</span>
-                <input type="number" class="form-control" id="filterMinPrice" min="0" step="100" placeholder="0">
-                <span class="input-group-text">₽</span>
+                <span class="input-group-text" aria-hidden="true">от</span>
+                <input type="number" class="form-control" id="filterMinPrice" min="0" step="100" placeholder="0"
+                       aria-label="Минимальная цена, рублей">
+                <span class="input-group-text" aria-hidden="true">₽</span>
               </div>
               <div class="input-group">
-                <span class="input-group-text">до</span>
-                <input type="number" class="form-control" id="filterMaxPrice" min="0" step="100" placeholder="10000">
-                <span class="input-group-text">₽</span>
+                <span class="input-group-text" aria-hidden="true">до</span>
+                <input type="number" class="form-control" id="filterMaxPrice" min="0" step="100" placeholder="10000"
+                       aria-label="Максимальная цена, рублей">
+                <span class="input-group-text" aria-hidden="true">₽</span>
               </div>
             </div>
 
@@ -95,20 +100,20 @@
             </div>
 
             <div class="d-grid gap-2">
-              <button class="btn btn-gold" id="btnApply"><i class="bi bi-search me-1"></i>Применить</button>
+              <button class="btn btn-gold" id="btnApply"><i class="bi bi-search me-1" aria-hidden="true"></i>Применить</button>
               <button class="btn btn-outline-secondary" id="btnReset">Сбросить</button>
             </div>
           </div>
         </aside>
 
         <!-- Результаты -->
-        <section class="col-lg-9">
+        <section class="col-lg-9" aria-label="Результаты поиска">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <div id="resultCount" class="meta-text fw-semibold"></div>
-            <small class="meta-text d-none d-md-inline"><i class="bi bi-info-circle me-1"></i>Нажмите на карточку, чтобы открыть ресторан</small>
+            <div id="resultCount" class="meta-text fw-semibold" role="status" aria-live="polite"></div>
+            <small class="meta-text d-none d-md-inline"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Нажмите на карточку, чтобы открыть ресторан</small>
           </div>
 
-          <div id="restaurantGrid" class="row g-4 row-cols-1 row-cols-md-2 row-cols-xl-3"></div>
+          <div id="restaurantGrid" class="row g-4 row-cols-1 row-cols-md-2 row-cols-xl-3" aria-live="polite" aria-busy="true"></div>
 
           <nav class="mt-4" aria-label="Пагинация">
             <ul id="pagination" class="pagination justify-content-center"></ul>
@@ -119,35 +124,35 @@
   </main>
 
   <!-- ======================= Footer ======================= -->
-  <footer class="footer-tb pt-5 pb-4 mt-4">
+  <footer class="footer-tb pt-5 pb-4 mt-4" aria-label="Подвал сайта">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1" aria-hidden="true"></i>Столик</div>
           <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
         </div>
-        <div class="col-6 col-lg-2">
-          <h6>Разделы</h6>
+        <nav class="col-6 col-lg-2" aria-label="Разделы сайта">
+          <h3>Разделы</h3>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="index.html">Главная</a></li>
             <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
             <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-lg-2">
-          <h6>Пользователю</h6>
+        </nav>
+        <nav class="col-6 col-lg-2" aria-label="Разделы для пользователя">
+          <h3>Пользователю</h3>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="login.html">Вход</a></li>
             <li class="mb-1"><a href="register.html">Регистрация</a></li>
             <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
           </ul>
-        </div>
+        </nav>
         <div class="col-lg-4">
-          <h6>Контакты</h6>
+          <h3>Контакты</h3>
           <ul class="list-unstyled small">
-            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
-            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
-            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+            <li class="mb-1"><i class="bi bi-telephone me-2" aria-hidden="true"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2" aria-hidden="true"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Санкт-Петербург, ул. Программистов, 1</li>
           </ul>
         </div>
       </div>

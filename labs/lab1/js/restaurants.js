@@ -117,6 +117,7 @@
     const paginationEl = document.getElementById("pagination");
     const countEl = document.getElementById("resultCount");
 
+    grid.setAttribute("aria-busy", "true");
     App.renderLoading(grid, "Ищем лучшие рестораны…");
     paginationEl.innerHTML = "";
     countEl.textContent = "";
@@ -130,6 +131,7 @@
     } catch (err) {
       App.renderError(grid, err.message || "Не удалось загрузить список ресторанов");
     } finally {
+      grid.setAttribute("aria-busy", "false");
       isFetching = false;
     }
   }
@@ -148,8 +150,8 @@
     if (!items.length) {
       grid.innerHTML =
         '<div class="col-12"><div class="empty-state">' +
-        '<div class="empty-icon"><i class="bi bi-search"></i></div>' +
-        '<h5 class="mt-3">Ничего не найдено</h5>' +
+        '<div class="empty-icon"><i class="bi bi-search" aria-hidden="true"></i></div>' +
+        '<h3 class="mt-3 fs-5">Ничего не найдено</h3>' +
         "<p class=\"mb-0\">Попробуйте изменить параметры фильтрации или сбросить их.</p>" +
         "</div></div>";
       return;
@@ -164,12 +166,12 @@
           '<a href="restaurant.html?id=' + r.id + '" class="card-img-wrap">' +
           '<img src="' + App.restaurantPhoto(r) + '" alt="' + App.escapeHtml(r.name) + '" loading="lazy">' +
           '<span class="status-badge ' + statusClass + '">' + App.statusLabel(r.status) + "</span>" +
-          '<span class="rating-badge"><i class="bi bi-star-fill me-1"></i>' + (Number(r.avg_rating) || 0).toFixed(1) + "</span>" +
+          '<span class="rating-badge" aria-label="Рейтинг ' + (Number(r.avg_rating) || 0).toFixed(1) + ' из 5"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>' + (Number(r.avg_rating) || 0).toFixed(1) + "</span>" +
           "</a>" +
           '<div class="card-body d-flex flex-column">' +
           '<div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
-          '<h5 class="card-title mb-0"><a href="restaurant.html?id=' + r.id + '" class="text-decoration-none">' +
-          App.escapeHtml(r.name) + "</a></h5>" +
+          '<h3 class="card-title mb-0"><a href="restaurant.html?id=' + r.id + '" class="text-decoration-none">' +
+          App.escapeHtml(r.name) + "</a></h3>" +
           "</div>" +
           '<div class="mb-2"><span class="cuisine-chip">' + App.cuisineName(r.cuisine_id) + "</span></div>" +
           '<p class="card-text meta-text flex-grow-1">' +
@@ -177,7 +179,7 @@
           (r.description && r.description.length > 120 ? "…" : "") +
           "</p>" +
           '<div class="d-flex align-items-center gap-2 mb-2">' +
-          '<i class="bi bi-geo-alt meta-text"></i><span class="meta-text">' +
+          '<i class="bi bi-geo-alt meta-text" aria-hidden="true"></i><span class="meta-text">' +
           App.cityLabel(r.city) + ", " + App.escapeHtml(r.address || "") +
           "</span></div>" +
           '<div class="d-flex justify-content-between align-items-center border-top pt-3">' +
@@ -203,29 +205,33 @@
       return;
     }
 
-    const pageLink = (page, label, active, disabled) => {
+    const pageLink = (page, label, active, disabled, ariaLabel) => {
       return (
         '<li class="page-item' + (active ? " active" : "") + (disabled ? " disabled" : "") + '">' +
-        '<a class="page-link" href="#" data-page="' + page + '">' + label + "</a></li>"
+        '<a class="page-link" href="#" data-page="' + page + '"' +
+        (ariaLabel ? ' aria-label="' + ariaLabel + '"' : "") +
+        (active ? ' aria-current="page"' : "") +
+        (disabled ? ' aria-disabled="true" tabindex="-1"' : "") +
+        '>' + label + "</a></li>"
       );
     };
 
     let html = "";
-    html += pageLink(current - 1, '<i class="bi bi-chevron-left"></i>', false, current === 1);
+    html += pageLink(current - 1, '<i class="bi bi-chevron-left" aria-hidden="true"></i>', false, current === 1, "Предыдущая страница");
 
     const start = Math.max(1, current - 2);
     const end = Math.min(totalPages, current + 2);
-    if (start > 1) html += pageLink(1, "1", false, false);
-    if (start > 2) html += '<li class="page-item disabled"><span class="page-link">…</span></li>';
+    if (start > 1) html += pageLink(1, "1", false, false, "Страница 1");
+    if (start > 2) html += '<li class="page-item disabled"><span class="page-link" aria-hidden="true">…</span></li>';
 
     for (let p = start; p <= end; p++) {
-      html += pageLink(p, String(p), p === current, false);
+      html += pageLink(p, String(p), p === current, false, "Страница " + p);
     }
 
-    if (end < totalPages - 1) html += '<li class="page-item disabled"><span class="page-link">…</span></li>';
-    if (end < totalPages) html += pageLink(totalPages, String(totalPages), false, false);
+    if (end < totalPages - 1) html += '<li class="page-item disabled"><span class="page-link" aria-hidden="true">…</span></li>';
+    if (end < totalPages) html += pageLink(totalPages, String(totalPages), false, false, "Страница " + totalPages);
 
-    html += pageLink(current + 1, '<i class="bi bi-chevron-right"></i>', false, current === totalPages);
+    html += pageLink(current + 1, '<i class="bi bi-chevron-right" aria-hidden="true"></i>', false, current === totalPages, "Следующая страница");
     el.innerHTML = html;
 
     el.querySelectorAll("[data-page]").forEach((link) => {

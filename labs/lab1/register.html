@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Регистрация в сервисе бронирования столиков «Столик».">
   <title>Регистрация — Столик</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +14,15 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
   <!-- ======================= Navbar ======================= -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top" aria-label="Основная навигация">
     <div class="container">
-      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon" aria-hidden="true"></i>Столик</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
-        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -28,15 +31,15 @@
         </ul>
         <div class="d-flex align-items-center gap-2" data-nav-guest>
           <a href="login.html" class="btn btn-outline-gold btn-sm">Вход</a>
-          <a href="register.html" class="btn btn-gold btn-sm active">Регистрация</a>
+          <a href="register.html" class="btn btn-gold btn-sm active" aria-current="page">Регистрация</a>
         </div>
         <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
-          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-            <span class="avatar-sm" id="navUserAvatar"></span>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" aria-label="Личный кабинет">
+            <span class="avatar-sm" id="navUserAvatar" aria-hidden="true"></span>
             <span id="navUserName" class="d-none d-md-inline"></span>
           </a>
-          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
-            <i class="bi bi-box-arrow-right"></i>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти" aria-label="Выйти">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -44,57 +47,63 @@
   </nav>
 
   <!-- ======================= Форма регистрации ======================= -->
-  <main class="py-5">
+  <main id="main-content" tabindex="-1" class="py-5">
     <div class="container" style="max-width: 520px;">
       <div class="card border-0 shadow rounded-4 overflow-hidden">
         <div class="p-4 text-center text-white"
              style="background:linear-gradient(135deg,#242c3b,#131720);">
-          <div class="fs-1 text-gold"><i class="bi bi-person-plus"></i></div>
-          <h2 class="mb-0">Регистрация</h2>
+          <div class="fs-1 text-gold"><i class="bi bi-person-plus" aria-hidden="true"></i></div>
+          <h1 class="mb-0 fs-2" id="registerTitle">Регистрация</h1>
           <p class="text-white-50 mb-0">Создайте аккаунт, чтобы бронировать столики</p>
         </div>
         <div class="card-body p-4">
-          <div id="registerError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+          <div id="registerError" class="alert alert-danger py-2 small d-none" role="alert" aria-atomic="true"></div>
 
-          <form id="registerForm" novalidate>
+          <form id="registerForm" aria-labelledby="registerTitle" novalidate>
             <div class="mb-3">
               <label for="regName" class="form-label">ФИО</label>
               <input type="text" class="form-control form-control-lg" id="regName"
-                     placeholder="Иван Иванов" data-error-msg="Введите имя (минимум 2 символа)" required>
-              <div class="invalid-feedback"></div>
+                     placeholder="Иван Иванов" data-error-msg="Введите имя (минимум 2 символа)"
+                     aria-describedby="regNameFeedback" autocomplete="name" required>
+              <div class="invalid-feedback" id="regNameFeedback"></div>
             </div>
 
             <div class="mb-3">
               <label for="regEmail" class="form-label">Email</label>
               <input type="email" class="form-control form-control-lg" id="regEmail"
-                     placeholder="you@example.com" data-error-msg="Введите корректный email" required>
-              <div class="invalid-feedback"></div>
+                     placeholder="you@example.com" data-error-msg="Введите корректный email"
+                     aria-describedby="regEmailFeedback" autocomplete="email" required>
+              <div class="invalid-feedback" id="regEmailFeedback"></div>
             </div>
 
             <div class="mb-3">
               <label for="regPhone" class="form-label">Телефон</label>
               <input type="tel" class="form-control form-control-lg" id="regPhone"
-                     placeholder="+7 (900) 000-00-00" data-error-msg="Введите корректный телефон" required>
-              <div class="invalid-feedback"></div>
+                     placeholder="+7 (900) 000-00-00" data-error-msg="Введите корректный телефон"
+                     aria-describedby="regPhoneFeedback" autocomplete="tel" required>
+              <div class="invalid-feedback" id="regPhoneFeedback"></div>
             </div>
 
             <div class="mb-3">
               <label for="regPassword" class="form-label">Пароль</label>
               <div class="input-group">
                 <input type="password" class="form-control form-control-lg" id="regPassword"
-                       placeholder="Минимум 6 символов" data-error-msg="Пароль должен быть не короче 6 символов" required>
-                <button class="btn btn-outline-secondary" type="button" data-toggle-password="regPassword">
-                  <i class="bi bi-eye"></i>
+                       placeholder="Минимум 6 символов" data-error-msg="Пароль должен быть не короче 6 символов"
+                       aria-describedby="regPasswordFeedback" autocomplete="new-password" required>
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="regPassword"
+                        aria-label="Показать пароль" aria-pressed="false" aria-controls="regPassword">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
                 </button>
               </div>
-              <div class="invalid-feedback"></div>
+              <div class="invalid-feedback" id="regPasswordFeedback"></div>
             </div>
 
             <div class="mb-4">
               <label for="regPassword2" class="form-label">Повторите пароль</label>
               <input type="password" class="form-control form-control-lg" id="regPassword2"
-                     placeholder="Ещё раз пароль" data-error-msg="Пароли не совпадают" required>
-              <div class="invalid-feedback"></div>
+                     placeholder="Ещё раз пароль" data-error-msg="Пароли не совпадают"
+                     aria-describedby="regPassword2Feedback" autocomplete="new-password" required>
+              <div class="invalid-feedback" id="regPassword2Feedback"></div>
             </div>
 
             <button type="submit" class="btn btn-gold btn-lg w-100" id="registerSubmit">
@@ -113,35 +122,35 @@
   </main>
 
   <!-- ======================= Footer ======================= -->
-  <footer class="footer-tb pt-5 pb-4 mt-4">
+  <footer class="footer-tb pt-5 pb-4 mt-4" aria-label="Подвал сайта">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1" aria-hidden="true"></i>Столик</div>
           <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
         </div>
-        <div class="col-6 col-lg-2">
-          <h6>Разделы</h6>
+        <nav class="col-6 col-lg-2" aria-label="Разделы сайта">
+          <h2>Разделы</h2>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="index.html">Главная</a></li>
             <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
             <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-lg-2">
-          <h6>Пользователю</h6>
+        </nav>
+        <nav class="col-6 col-lg-2" aria-label="Разделы для пользователя">
+          <h2>Пользователю</h2>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="login.html">Вход</a></li>
             <li class="mb-1"><a href="register.html">Регистрация</a></li>
             <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
           </ul>
-        </div>
+        </nav>
         <div class="col-lg-4">
-          <h6>Контакты</h6>
+          <h2>Контакты</h2>
           <ul class="list-unstyled small">
-            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
-            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
-            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+            <li class="mb-1"><i class="bi bi-telephone me-2" aria-hidden="true"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2" aria-hidden="true"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Санкт-Петербург, ул. Программистов, 1</li>
           </ul>
         </div>
       </div>

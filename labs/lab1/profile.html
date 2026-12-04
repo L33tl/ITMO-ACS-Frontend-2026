@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личный кабинет пользователя сервиса бронирования столиков «Столик»: история бронирований и данные аккаунта.">
   <title>Личный кабинет — Столик</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +14,15 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
   <!-- ======================= Navbar ======================= -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top" aria-label="Основная навигация">
     <div class="container">
-      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon" aria-hidden="true"></i>Столик</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
-        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -31,12 +34,12 @@
           <a href="register.html" class="btn btn-gold btn-sm">Регистрация</a>
         </div>
         <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
-          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-            <span class="avatar-sm" id="navUserAvatar"></span>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" aria-label="Личный кабинет" aria-current="page">
+            <span class="avatar-sm" id="navUserAvatar" aria-hidden="true"></span>
             <span id="navUserName" class="d-none d-md-inline"></span>
           </a>
-          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
-            <i class="bi bi-box-arrow-right"></i>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти" aria-label="Выйти">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -47,13 +50,13 @@
   <header class="py-4 text-white" style="background:linear-gradient(135deg,#242c3b,#131720);">
     <div class="container">
       <div class="d-flex flex-wrap align-items-center gap-4">
-        <span class="avatar-lg flex-shrink-0" id="profileAvatar"></span>
+        <span class="avatar-lg flex-shrink-0" id="profileAvatar" aria-hidden="true"></span>
         <div>
-          <h2 class="mb-1" id="profileName">—</h2>
+          <h1 class="mb-1 fs-2" id="profileName">—</h1>
           <div class="text-white-50">
-            <i class="bi bi-envelope me-1"></i><span id="profileEmail">—</span>
-            <span class="mx-2">·</span>
-            <i class="bi bi-telephone me-1"></i><span id="profilePhone">—</span>
+            <i class="bi bi-envelope me-1" aria-hidden="true"></i><span id="profileEmail">—</span>
+            <span class="mx-2" aria-hidden="true">·</span>
+            <i class="bi bi-telephone me-1" aria-hidden="true"></i><span id="profilePhone">—</span>
           </div>
           <div class="mt-2">
             <span class="badge-status confirmed" id="profileRole">Гость</span>
@@ -65,61 +68,63 @@
   </header>
 
   <!-- ======================= Вкладки ======================= -->
-  <main class="py-4">
+  <main id="main-content" tabindex="-1" class="py-4">
     <div class="container">
-      <ul class="nav nav-tabs nav-tabs-tb mb-4" role="tablist">
+      <ul class="nav nav-tabs nav-tabs-tb mb-4" id="profileTabs" role="tablist" aria-label="Разделы личного кабинета">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabBookings" type="button" role="tab">
-            <i class="bi bi-calendar-check me-1"></i>История бронирований
+          <button class="nav-link active" id="tabBookingsBtn" data-bs-toggle="tab" data-bs-target="#tabBookings"
+                  type="button" role="tab" aria-controls="tabBookings" aria-selected="true">
+            <i class="bi bi-calendar-check me-1" aria-hidden="true"></i>История бронирований
           </button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAccount" type="button" role="tab">
-            <i class="bi bi-person-gear me-1"></i>Данные аккаунта
+          <button class="nav-link" id="tabAccountBtn" data-bs-toggle="tab" data-bs-target="#tabAccount"
+                  type="button" role="tab" aria-controls="tabAccount" aria-selected="false" tabindex="-1">
+            <i class="bi bi-person-gear me-1" aria-hidden="true"></i>Данные аккаунта
           </button>
         </li>
       </ul>
 
       <div class="tab-content">
         <!-- История бронирований -->
-        <div class="tab-pane fade show active" id="tabBookings" role="tabpanel">
+        <div class="tab-pane fade show active" id="tabBookings" role="tabpanel" aria-labelledby="tabBookingsBtn" tabindex="0">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="mb-0">Ваши бронирования</h4>
-            <span class="meta-text fw-semibold" id="bookingsSummary"></span>
+            <h2 class="mb-0 fs-4">Ваши бронирования</h2>
+            <span class="meta-text fw-semibold" id="bookingsSummary" aria-live="polite"></span>
           </div>
-          <div id="bookingsList"></div>
+          <div id="bookingsList" aria-live="polite" aria-busy="true"></div>
         </div>
 
         <!-- Данные аккаунта -->
-        <div class="tab-pane fade" id="tabAccount" role="tabpanel">
+        <div class="tab-pane fade" id="tabAccount" role="tabpanel" aria-labelledby="tabAccountBtn" tabindex="0">
           <div class="card border-0 shadow rounded-4">
             <div class="card-body p-4">
-              <h5 class="section-title">Данные аккаунта</h5>
+              <h2 class="section-title fs-5">Данные аккаунта</h2>
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="form-label">ФИО</label>
-                  <input class="form-control" id="accName" disabled>
+                  <label class="form-label" for="accName">ФИО</label>
+                  <input class="form-control" id="accName" readonly>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Email</label>
-                  <input class="form-control" id="accEmail" disabled>
+                  <label class="form-label" for="accEmail">Email</label>
+                  <input class="form-control" id="accEmail" readonly>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Телефон</label>
-                  <input class="form-control" id="accPhone" disabled>
+                  <label class="form-label" for="accPhone">Телефон</label>
+                  <input class="form-control" id="accPhone" readonly>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Роль</label>
-                  <input class="form-control" id="accRole" disabled>
+                  <label class="form-label" for="accRole">Роль</label>
+                  <input class="form-control" id="accRole" readonly>
                 </div>
               </div>
               <p class="meta-text small mt-3 mb-0">
-                <i class="bi bi-shield-lock me-1"></i>
+                <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>
                 Данные для редактирования доступны администратору. Изменение данных аккаунта не реализовано в API backend.
               </p>
               <hr class="my-4">
               <button class="btn btn-danger btn-lg" data-action="logout">
-                <i class="bi bi-box-arrow-right me-2"></i>Выйти из аккаунта
+                <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Выйти из аккаунта
               </button>
             </div>
           </div>
@@ -129,35 +134,35 @@
   </main>
 
   <!-- ======================= Footer ======================= -->
-  <footer class="footer-tb pt-5 pb-4 mt-4">
+  <footer class="footer-tb pt-5 pb-4 mt-4" aria-label="Подвал сайта">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1" aria-hidden="true"></i>Столик</div>
           <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
         </div>
-        <div class="col-6 col-lg-2">
-          <h6>Разделы</h6>
+        <nav class="col-6 col-lg-2" aria-label="Разделы сайта">
+          <h3>Разделы</h3>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="index.html">Главная</a></li>
             <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
             <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-lg-2">
-          <h6>Пользователю</h6>
+        </nav>
+        <nav class="col-6 col-lg-2" aria-label="Разделы для пользователя">
+          <h3>Пользователю</h3>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="login.html">Вход</a></li>
             <li class="mb-1"><a href="register.html">Регистрация</a></li>
             <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
           </ul>
-        </div>
+        </nav>
         <div class="col-lg-4">
-          <h6>Контакты</h6>
+          <h3>Контакты</h3>
           <ul class="list-unstyled small">
-            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
-            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
-            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+            <li class="mb-1"><i class="bi bi-telephone me-2" aria-hidden="true"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2" aria-hidden="true"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Санкт-Петербург, ул. Программистов, 1</li>
           </ul>
         </div>
       </div>

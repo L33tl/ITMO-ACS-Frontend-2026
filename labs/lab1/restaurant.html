@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Страница ресторана: меню, фото, отзывы гостей и бронирование столика в сервисе «Столик».">
   <title>Ресторан — Столик</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +14,15 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
   <!-- ======================= Navbar ======================= -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tb fixed-top" aria-label="Основная навигация">
     <div class="container">
-      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon"></i>Столик</a>
+      <a class="navbar-brand" href="index.html"><i class="bi bi-egg-fried brand-icon" aria-hidden="true"></i>Столик</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
-        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -31,22 +34,22 @@
           <a href="register.html" class="btn btn-gold btn-sm">Регистрация</a>
         </div>
         <div class="d-flex align-items-center gap-2 d-none" data-nav-auth>
-          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-            <span class="avatar-sm" id="navUserAvatar"></span>
+          <a href="profile.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" aria-label="Личный кабинет">
+            <span class="avatar-sm" id="navUserAvatar" aria-hidden="true"></span>
             <span id="navUserName" class="d-none d-md-inline"></span>
           </a>
-          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти">
-            <i class="bi bi-box-arrow-right"></i>
+          <a href="#" data-action="logout" class="btn btn-outline-light-soft btn-sm" title="Выйти" aria-label="Выйти">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
     </div>
   </nav>
 
-  <main id="restoMain" class="py-4">
+  <main id="main-content" tabindex="-1" class="py-4">
     <div class="container">
       <a href="restaurants.html" class="meta-text text-decoration-none d-inline-flex align-items-center gap-1 mb-3">
-        <i class="bi bi-arrow-left"></i> К списку ресторанов
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> К списку ресторанов
       </a>
 
       <!-- Баннер с названием -->
@@ -56,25 +59,25 @@
       <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-egg-fried tile-icon"></i>
+            <i class="bi bi-egg-fried tile-icon" aria-hidden="true"></i>
             <div><div class="tile-label">Кухня</div><div class="tile-value" id="tileCuisine">—</div></div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-cash-coin tile-icon"></i>
+            <i class="bi bi-cash-coin tile-icon" aria-hidden="true"></i>
             <div><div class="tile-label">Средний чек</div><div class="tile-value" id="tilePrice">—</div></div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-geo-alt tile-icon"></i>
+            <i class="bi bi-geo-alt tile-icon" aria-hidden="true"></i>
             <div class="min-w-0"><div class="tile-label">Адрес</div><div class="tile-value" id="tileAddress">—</div></div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="info-tile d-flex align-items-center gap-3">
-            <i class="bi bi-star tile-icon"></i>
+            <i class="bi bi-star tile-icon" aria-hidden="true"></i>
             <div><div class="tile-label">Рейтинг</div><div class="tile-value" id="tileRating">—</div></div>
           </div>
         </div>
@@ -82,109 +85,113 @@
 
       <!-- Описание -->
       <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
-        <h5 class="section-title">О ресторане</h5>
+        <h2 class="section-title fs-5">О ресторане</h2>
         <p class="mb-0" id="tileDescription">—</p>
       </div>
 
       <!-- Кнопка бронирования -->
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 bg-white rounded-4 shadow-sm p-4 mb-4">
         <div>
-          <div class="fw-bold fs-5">Хотите забронировать столик?</div>
+          <h2 class="fw-bold fs-5 mb-0">Хотите забронировать столик?</h2>
           <div class="meta-text">Выберите дату, время и свободный столик — подтверждение придёт мгновенно.</div>
         </div>
         <button class="btn btn-gold btn-lg" id="btnBookTable">
-          <i class="bi bi-calendar-plus me-2"></i>Забронировать столик
+          <i class="bi bi-calendar-plus me-2" aria-hidden="true"></i>Забронировать столик
         </button>
       </div>
 
       <!-- Вкладки: Меню / Фото / Отзывы -->
-      <ul class="nav nav-tabs nav-tabs-tb mt-2" id="restoTabs" role="tablist">
+      <ul class="nav nav-tabs nav-tabs-tb mt-2" id="restoTabs" role="tablist" aria-label="Разделы страницы ресторана">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabMenu" type="button" role="tab">
-            <i class="bi bi-journal-text me-1"></i>Меню
+          <button class="nav-link active" id="tabMenuBtn" data-bs-toggle="tab" data-bs-target="#tabMenu"
+                  type="button" role="tab" aria-controls="tabMenu" aria-selected="true">
+            <i class="bi bi-journal-text me-1" aria-hidden="true"></i>Меню
           </button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabPhotos" type="button" role="tab">
-            <i class="bi bi-images me-1"></i>Фото
+          <button class="nav-link" id="tabPhotosBtn" data-bs-toggle="tab" data-bs-target="#tabPhotos"
+                  type="button" role="tab" aria-controls="tabPhotos" aria-selected="false" tabindex="-1">
+            <i class="bi bi-images me-1" aria-hidden="true"></i>Фото
           </button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabReviews" type="button" role="tab">
-            <i class="bi bi-chat-square-text me-1"></i>Отзывы
+          <button class="nav-link" id="tabReviewsBtn" data-bs-toggle="tab" data-bs-target="#tabReviews"
+                  type="button" role="tab" aria-controls="tabReviews" aria-selected="false" tabindex="-1">
+            <i class="bi bi-chat-square-text me-1" aria-hidden="true"></i>Отзывы
           </button>
         </li>
       </ul>
 
       <div class="tab-content bg-white rounded-4 shadow-sm p-4 mb-5">
-        <div class="tab-pane fade show active" id="tabMenu" role="tabpanel">
-          <div id="menuList"></div>
+        <div class="tab-pane fade show active" id="tabMenu" role="tabpanel" aria-labelledby="tabMenuBtn" tabindex="0">
+          <div id="menuList" aria-live="polite" aria-busy="true"></div>
         </div>
 
-        <div class="tab-pane fade" id="tabPhotos" role="tabpanel">
-          <div id="photoGallery" class="row g-3"></div>
+        <div class="tab-pane fade" id="tabPhotos" role="tabpanel" aria-labelledby="tabPhotosBtn" tabindex="0">
+          <div id="photoGallery" class="row g-3" aria-live="polite"></div>
         </div>
 
-        <div class="tab-pane fade" id="tabReviews" role="tabpanel">
+        <div class="tab-pane fade" id="tabReviews" role="tabpanel" aria-labelledby="tabReviewsBtn" tabindex="0">
           <!-- Форма отзыва -->
-          <div id="reviewNotAuthed" class="alert alert-info py-3 d-none">
-            <i class="bi bi-info-circle me-2"></i>
+          <div id="reviewNotAuthed" class="alert alert-info py-3 d-none" role="status">
+            <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
             <a href="login.html" class="fw-bold">Войдите</a>, чтобы оставить отзыв о ресторане.
           </div>
 
-          <form id="reviewForm" class="border-bottom pb-4 mb-4 d-none">
-            <h5 class="mb-2">Оставить отзыв</h5>
-            <div class="d-flex align-items-center gap-1 mb-3">
-              <span class="me-2 meta-text small">Ваша оценка:</span>
-              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="1" aria-label="1 звезда">★</button>
-              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="2" aria-label="2 звезды">★</button>
-              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="3" aria-label="3 звезды">★</button>
-              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="4" aria-label="4 звезды">★</button>
-              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="5" aria-label="5 звёзд">★</button>
+          <form id="reviewForm" class="border-bottom pb-4 mb-4 d-none" aria-labelledby="reviewFormTitle">
+            <h3 class="mb-2 fs-5" id="reviewFormTitle">Оставить отзыв</h3>
+            <div class="d-flex align-items-center gap-1 mb-3" role="group" aria-labelledby="ratingLabel">
+              <span class="me-2 meta-text small" id="ratingLabel">Ваша оценка:</span>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="1" aria-label="1 звезда" aria-pressed="false">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="2" aria-label="2 звезды" aria-pressed="false">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="3" aria-label="3 звезды" aria-pressed="false">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="4" aria-label="4 звезды" aria-pressed="false">★</button>
+              <button type="button" class="btn btn-sm p-0 border-0 bg-transparent fs-4 text-secondary" data-star="5" aria-label="5 звёзд" aria-pressed="false">★</button>
             </div>
             <div class="mb-3">
+              <label for="reviewComment" class="visually-hidden">Комментарий к отзыву</label>
               <textarea class="form-control" id="reviewComment" rows="3" placeholder="Расскажите о вашем визите…"></textarea>
             </div>
             <button type="submit" class="btn btn-gold" id="reviewSubmit">Опубликовать отзыв</button>
           </form>
 
-          <h5 class="mb-3">Отзывы гостей</h5>
-          <div id="reviewsList"></div>
+          <h3 class="mb-3 fs-5">Отзывы гостей</h3>
+          <div id="reviewsList" aria-live="polite" aria-busy="true"></div>
         </div>
       </div>
     </div>
   </main>
 
   <!-- ======================= Footer ======================= -->
-  <footer class="footer-tb pt-5 pb-4 mt-4">
+  <footer class="footer-tb pt-5 pb-4 mt-4" aria-label="Подвал сайта">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1"></i>Столик</div>
+          <div class="h5 text-white mb-2"><i class="bi bi-egg-fried text-gold me-1" aria-hidden="true"></i>Столик</div>
           <p class="small mb-0">Сервис бронирования столиков в ресторанах: поиск по кухне, городу и цене, отзывы гостей и история бронирований.</p>
         </div>
-        <div class="col-6 col-lg-2">
-          <h6>Разделы</h6>
+        <nav class="col-6 col-lg-2" aria-label="Разделы сайта">
+          <h3>Разделы</h3>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="index.html">Главная</a></li>
             <li class="mb-1"><a href="restaurants.html">Рестораны</a></li>
             <li class="mb-1"><a href="profile.html">Личный кабинет</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-lg-2">
-          <h6>Пользователю</h6>
+        </nav>
+        <nav class="col-6 col-lg-2" aria-label="Разделы для пользователя">
+          <h3>Пользователю</h3>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="login.html">Вход</a></li>
             <li class="mb-1"><a href="register.html">Регистрация</a></li>
             <li class="mb-1"><a href="restaurants.html">Поиск</a></li>
           </ul>
-        </div>
+        </nav>
         <div class="col-lg-4">
-          <h6>Контакты</h6>
+          <h3>Контакты</h3>
           <ul class="list-unstyled small">
-            <li class="mb-1"><i class="bi bi-telephone me-2"></i>+7 (800) 555-01-23</li>
-            <li class="mb-1"><i class="bi bi-envelope me-2"></i>hello@stolik.ru</li>
-            <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Санкт-Петербург, ул. Программистов, 1</li>
+            <li class="mb-1"><i class="bi bi-telephone me-2" aria-hidden="true"></i>+7 (800) 555-01-23</li>
+            <li class="mb-1"><i class="bi bi-envelope me-2" aria-hidden="true"></i>hello@stolik.ru</li>
+            <li class="mb-1"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Санкт-Петербург, ул. Программистов, 1</li>
           </ul>
         </div>
       </div>
@@ -199,13 +206,13 @@
       <div class="modal-content border-0 rounded-4 overflow-hidden">
         <div class="modal-header border-0 p-4 pb-0">
           <div>
-            <h5 class="modal-title" id="bookingModalLabel"><i class="bi bi-calendar-plus me-2 text-gold"></i>Бронирование столика</h5>
+            <h2 class="modal-title fs-5" id="bookingModalLabel"><i class="bi bi-calendar-plus me-2 text-gold" aria-hidden="true"></i>Бронирование столика</h2>
             <div class="meta-text small" id="bookingRestoName"></div>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body p-4">
-          <div id="bookingError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+          <div id="bookingError" class="alert alert-danger py-2 small d-none" role="alert" aria-atomic="true"></div>
 
           <div class="row g-3">
             <div class="col-md-4">
@@ -235,13 +242,13 @@
 
           <div class="d-flex justify-content-end mt-3">
             <button class="btn btn-outline-gold" id="btnShowTables">
-              <i class="bi bi-table me-1"></i>Показать свободные столики
+              <i class="bi bi-table me-1" aria-hidden="true"></i>Показать свободные столики
             </button>
           </div>
 
           <div class="mt-3">
-            <div class="form-label mb-2">Выберите столик:</div>
-            <div id="tableList">
+            <div class="form-label mb-2" id="tableListLabel">Выберите столик:</div>
+            <div id="tableList" role="group" aria-labelledby="tableListLabel" aria-live="polite">
               <div class="meta-text">Укажите дату и количество гостей, затем нажмите «Показать свободные столики».</div>
             </div>
           </div>
@@ -249,7 +256,7 @@
         <div class="modal-footer border-0 p-4 pt-0">
           <button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
           <button class="btn btn-gold" id="btnConfirmBooking" disabled>
-            <i class="bi bi-check2-circle me-1"></i>Подтвердить бронирование
+            <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Подтвердить бронирование
           </button>
         </div>
       </div>
@@ -257,12 +264,12 @@
   </div>
 
   <!-- ======================= Модальное окно успеха ======================= -->
-  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 rounded-4 overflow-hidden text-center">
         <div class="p-4 text-white" style="background:linear-gradient(135deg,#2e9e6b,#1c7a50);">
-          <div class="fs-1"><i class="bi bi-check-circle-fill"></i></div>
-          <h4 class="mb-0">Столик забронирован!</h4>
+          <div class="fs-1"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
+          <h2 class="mb-0 fs-4" id="successTitle">Столик забронирован!</h2>
         </div>
         <div class="modal-body p-4">
           <div class="d-flex justify-content-center gap-3 flex-wrap mb-3">
