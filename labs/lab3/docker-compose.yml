@@ -1,0 +1,7 @@
+services:
+  frontend:
+    build: .
+    image: stolik-vue:latest
+    container_name: stolik-vue
+    network_mode: host
+    restart: unless-stopped

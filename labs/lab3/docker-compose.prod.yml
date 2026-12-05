@@ -1,0 +1,5 @@
+services:
+  frontend:
+    image: $IMAGE_REGISTRY/frontend:latest
+    network_mode: host
+    restart: unless-stopped
