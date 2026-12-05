@@ -1,0 +1,14 @@
+services:
+  vue:
+    build: .
+    working_dir: /app
+    network_mode: host
+    volumes:
+      - ./app:/app
+      - vue_node_modules:/app/node_modules
+    command: bash -c "npm install && npm run dev -- --host 0.0.0.0"
+    stdin_open: true
+    tty: true
+
+volumes:
+  vue_node_modules:
